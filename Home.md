@@ -1,4 +1,1 @@
-MrGeo Wiki
-
-# Build instructions
-Under construction
+Welcome to the MrGeo wiki!

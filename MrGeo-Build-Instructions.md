@@ -1,6 +1,6 @@
 # Setting Up Dependencies
 
-Some of the dependencies required by MrGeo are not available in the Maven repository, and some dependencies are not available in any repository. The following steps make these dependencies available to Maven when building MrGeo.
+Some of the dependencies required by MrGeo are not available in the standard Maven repositories, and some dependencies are not available in any repository. The following steps make these dependencies available to Maven when building MrGeo.
 
 1. Add the following repositories to your maven build environment:
 

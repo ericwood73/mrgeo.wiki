@@ -33,15 +33,15 @@ The MrGeo cost distance capability relies on Apache Giraph. This functionality d
 1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
 
 1. cd to the Giraph source directory and build it:
-    '''
+    ```
 mvn -Phadoop_cdh4.1.2 -fae -DskipTests clean install
-    '''
+    ```
 1. And then install Giraph to your local repo:
     Note that the result of the Giraph build is that it installs giraph-core-1.0.0.jar to your local .m2 repository in the org/apache/giraph/giraph-core/1.0.0 directory. In order for the MrGeo build to work, it expects to find the JAR file with its classifier. The following command re-installs this same JAR file to your local repo with the classifier name. The same needs to be done with the Giraph core tests JAR.
-    '''
+    ```
 mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2 -Dfile=<path to local repo>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0.jar install:install-file
 mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2-tests -Dfile=<path to local repo>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0-tests.jar install:install-file
-    '''
+    ```
 
 # Building MrGeo
 

@@ -1,4 +1,5 @@
-MrGeo (MapReduce Geo, pronounced "Mister Geo") is a geospatial toolkit designed to provide raster-based geospatial processing capabilities performed at scale. 
+#**_MrGeo_** 
+MapReduce Geospatial (pronounced "Mister Geo") is a geospatial toolkit designed to provide raster-based geospatial processing capabilities performed at scale. 
 
 MrGeo is built upon the Hadoop ecosystem to leverage the storage and processing of 100’s of commodity computers.  Functionally,  MrGeo stores large raster datasets as a collection of individual tiles stored in Hadoop to enable large-scale data and analytic services.  The co-location of data and analytics offers the advantage of minimizing the movement of data  in favor of bringing the computation to the data; a more favorable compute method for Geospatial Big Data. This framework has enabled the servicing of terabyte scale raster databases and  performed terrain analytics on databases exceeding 100’s of gigabytes in size.
 
@@ -27,3 +28,7 @@ Exemplar MrGeo Use Cases:
 alt="IMAGE ALT TEXT HERE" width="240" height="180" border="10" /></a>
 
 [YouTube explainer](http://youtu.be/Z3fPTTtZ60I?list=FLBRaZ-IsIB44ikg-9n1RKtw)
+
+###License
+
+MrGeo  software use, modification, and distribution rights are stipulated within the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0.html)

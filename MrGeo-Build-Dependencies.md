@@ -1,0 +1,59 @@
+# Setting Up Dependencies
+
+MrGeo uses Maven to download most dependencies from standard repositories.  There are some dependencies, however,  not available in the standard repositories, and some dependencies are not available in any repository. 
+
+The following steps make these dependencies available to Maven when building MrGeo.
+
+1. Add the following repositories to your maven build environment.  They can be added to the system-wide settings.xml or your local settings:
+
+    * OSGeo- used for geotools
+
+    ```
+      <repositories>
+        <repository>
+          <id>osgeo</id>
+          <name>Open Source Geospatial Foundation Repository</name>
+          <url>http://download.osgeo.org/webdav/geotools/</url>
+        </repository>
+      <repositories>
+    ```
+
+   * Cloudera - if using Cloudera Hadoop
+
+    ```
+    <repositories>
+      <repository>
+        <id>cloudera</id>
+        <url>https://repository.cloudera.com/artifactory/cloudera-repos/</url>
+      </repository>
+    <repositories>
+    ```
+
+1. Download `cpsuite.jar` from http://www.johanneslink.net/projects/cpsuite.jsp and manually install it to your local maven repository using the following command (making sure you are not in the MrGeo source directory):
+    ```
+    mvn install:install-file  -Dfile=<PATH-TO_CPSUITE.JAR> -DgroupId=cpsuite -DartifactId=cpsuite -Dversion=1.2.6 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
+    ```
+
+1. Download geotiff-jai.jar from http://sourceforge.net/projects/geotiff-jai/ and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
+    ```
+     mvn install:install-file  -Dfile=<PATH-TO_GEOTIFF-JAI.JAR> -DgroupId=geotiff -DartifactId=geotiff-jai -Dversion=0.0 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
+    ```
+
+The MrGeo cost distance capability relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
+
+1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
+
+1. cd to the Giraph source directory and build it:
+
+    ```
+    mvn -Phadoop_cdh4.1.2 -fae -DskipTests clean install
+    ```
+
+1. And then install Giraph to your local repo:
+    Note that the result of the Giraph build is that it installs giraph-core-1.0.0.jar to your local .m2 repository in the org/apache/giraph/giraph-core/1.0.0 directory. In order for the MrGeo build to work, it expects to find the JAR file with its classifier. The following command re-installs this same JAR file to your local repo with the classifier name. The same needs to be done with the Giraph core tests JAR.
+
+    ```
+    mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2 -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0.jar install:install-file
+
+    mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2-tests -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0-tests.jar install:install-file
+    ```

@@ -1,6 +1,7 @@
 - [Home](Home)
 - Getting Started
-  * [Building MrGeo](MrGeo-Build-Instructions)
+  * [[Dependencies|MrGeo-Build-Dependencies]]
+  * [[Building MrGeo|MrGeo-Build-Instructions]]
   * Setting up a webserver
 - How to Use
     * Command-line interface
@@ -9,4 +10,4 @@
     * REST interface
 - Data Providers
   * HDFS (default)
-  * [Accumulo](Accumulo-as-Primary-Data-Provider)
+  * [[Accumulo|Accumulo-as-Primary-Data-Provider]]

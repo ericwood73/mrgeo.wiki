@@ -1,8 +1,12 @@
 - [Home](Home)
 - Getting Started
   * [Building MrGeo](MrGeo-Build-Instructions)
-  * Running MrGeo
+  * Setting up a webserver
+- How to Use
+    * Command-line interface
     * Ingesting Imagery
     * Running Map Algebra
+    * REST interface
 - Data Providers
+  * HDFS (default)
   * [Accumulo](Accumulo-as-Primary-Data-Provider)

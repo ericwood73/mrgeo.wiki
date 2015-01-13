@@ -5,6 +5,8 @@ Standard math operations in MrGeo allow users to form algebraic expressions on i
 
 The available operations are:
 * Addition
+
+    Produces an image with the same type as the input with the most specific type. For example, if one input is int16 and the other is float32, the output will be float32. If the pixel value of one of the inputs is nodata, then the output value of that pixel will be nodata.
 ```
 # Add two images
 [myImage1] + [myImage2]
@@ -14,6 +16,8 @@ The available operations are:
 [myImage1] + [myImage2] + [myImage3]
 ```
 * Subtraction
+
+    Produces an image with the same type as the input with the most specific type. For example, if one input is int16 and the other is float32, the output will be float32. If the pixel value of one of the inputs is nodata, then the output value of that pixel will be nodata.
 ```
 # Subtract one image from another
 [myImage1] - [myImage2]
@@ -21,6 +25,8 @@ The available operations are:
 [myIMage1] - 1.0
 ```
 * Division
+
+    Produces an image with the same type as the input with the most specific type. For example, if one input is int16 and the other is float32, the output will be float32. If the pixel value of one of the inputs is nodata, then the output value of that pixel will be nodata.
 ```
 # Divide one image by another another
 [myImage1] / [myImage2]
@@ -28,6 +34,8 @@ The available operations are:
 [myIMage1] / 2.0
 ```
 * Multiplication
+
+    Produces an image with the same type as the input with the most specific type. For example, if one input is int16 and the other is float32, the output will be float32. If the pixel value of one of the inputs is nodata, then the output value of that pixel will be nodata.
 ```
 # Multiply two images
 [myImage1] * [myImage2]

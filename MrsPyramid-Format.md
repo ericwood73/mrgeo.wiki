@@ -5,11 +5,9 @@ MrsPyramid is the data storage format for imagery within MrGeo.
 
 MrsPyramid is based on the Tile Mapping System (TMS) concept described in [_Tile-Based Geospatial Information Systems - Principles and Practices_, John T. Sample & Elias Ioup](http://www.springer.com/computer/database+management+%26+information+retrieval/book/978-1-4419-7630-7)
 
+A MrsPyramid consists of metadata and a series of MrsImage levels.  Level 1 is the global level (lowest resolution) and consists of two tiles, each 180&#0176; square, making the total area of level 1 360&#0176; x 180&#0176;.  Each lower level then bisects its parent in both latitude and longitude.  The number of pixels in each tile must be square (identical in width and height) and isusually 512x512 pixels.  The value was chosen at the best compromise between analytic throughput, where large tile sizes are preferred, and tile serving, where 256 or 512 square tiles are best.  The tile size is configurable in the mrgeo.conf file for _all_ images used.  This capability has never been adequately tested.  
+
 <p align="center"><img src="images/TMS-picture.png" alt="TMS Tiling Scheme" width=400px/></p>
-
-A MrsPyramid consists of metadata and a series of MrsImage levels.  Levels 
-
-<img src="images/TMS-picture.png" alt="TMS Tiling Scheme" width=400px/>
 
 Ingested images are reprojected and stored as WGS-84 (EPSG:4326).  They are also resized to the next highest (smaller pixel-size) zoom level.  Images created through map-algebra will always use the highest zoom level of any input imagery.
 
@@ -19,11 +17,10 @@ Think of a MrsImage as the result of a map/reduce operation.  It is a collection
 
 **_Gotcha:_ HDFS MrsImages are immutable!  Because they are stored as Hadoop MapFiles, the HDFS version of a MrsImage cannot be changed after it is created!**
 
-Each MrsImage is broken into tiles, based on the zoom level of the image.
-This design decision allows fast, efficient serving of tiles in addition to efficient mapping/reducing.
-A particular tile x & y for any MrsImage at the same zoom level & tile size has the same geographic area!
-This means it is trivial to find the same area in multiple images; they have the same tile id.
+Each MrsImage is broken into tiles, based on the zoom level of the image. This allows fast, efficient serving of tiles in addition to efficient mapping/reducing. A particular tile x & y for any MrsImage at the same zoom level & tile size has the same geographic area! This means it is trivial to find the same area in multiple images; they have the same tile id.
 
-**_Gotcha:_  The TMS scheme has pixel (0, 0) being at the lower-left corner (-180°, -90°).  Rasters, on the other hand, have (0, 0) defined as the upper-left corner.  This can lead to upside down images!**
+The actual MrsImage is a combination of tile id, zoom level, tilesize, an raster data.
+
+**_Gotcha:_  The TMS scheme has pixel (0, 0) being at the lower-left corner (-180°, -90°).  Rasters, on the other hand, have (0, 0) defined as the upper-left corner.  Remeber this, as it can lead to upside down images!**
 
 

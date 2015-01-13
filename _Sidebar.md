@@ -9,7 +9,7 @@
     * Running Map Algebra
     * REST interface
 - Concepts
-  * MrsPyramid Format
+  * [[MrsPyramid|MrsPyramid-Format]]
   * [[Map Algebra|Map-Algebra-Overview]]
 - Data Providers
   * HDFS (default)

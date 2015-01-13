@@ -129,7 +129,7 @@ These operations compare each pixel of one image with either the corresponding p
 [myImage1] ne [100.0]
 ```
 
-# Logical Operations
+# Logical Raster Operations
 These operations compare each pixel value of one image with either the corresponding pixel value of another image or a constant value (or an expression that evaluates to an image or constant). A value of zero correlates to false, and any other value correlates to true. The output image is of type byte, and the value is zero (0) if the expression is false and one (1) if true.
 
 It is also important to note that if either input contains a nodata value, the result will also be nodata (which is defined as a byte value 255).
@@ -148,4 +148,51 @@ It is also important to note that if either input contains a nodata value, the r
 * Xor
 ```
 [myImage1] xor [myImage2]
+```
+
+# Raster Functions
+This section describes map algebra functions that produce raster output. The inputs vary by function, so they are described separately for each function.
+
+## Con Function
+Sets the output value of each pixel based on a condition and assignment expressions passed to the function. This is roughly equivalent an if/then/else type of assignment. It can also be called as an if/then/else if/then/else expression with any number of "else if" expressions. The output type will be the most specific data type of all of the input images used in the expressions passed to this operation.
+
+### Syntax
+```
+# Use con like an if/then/else
+#
+# if (condition)
+# then result = trueAssignment
+# else result = falseAssignment
+con(condition, trueAssignment, falseAssignment)
+
+# Use con like an if/then/elseif/then/else
+# if (condition1)
+# then result = trueAssignment1
+# else if (condition2)
+# then result = trueAssignment2
+# else result = falseAssignment
+con(condition1, trueAssignment1, condition2, trueAssignment2, falseAssignment)
+```
+
+### Parameters
+* condition
+
+    Boolean image expression to evaluate
+* trueAssignment
+
+    The value to assign to the output pixel if condition evaluates to true for the input pixel. A raster expression can be used here
+* falseAssignment
+
+    The value to assign to the output pixel if condition evaluates to false for the input pixel. A raster expression can be used here.
+
+### Examples:
+```
+# if the source pixel is less than 100, set the output pixel to 0, otherwise set it to 1.
+# Note that if any pixel value in myImage is nodata, the output pixel will be nodata
+con([myimage] < 100.0, 0, 1)
+
+# if the source pixel is less than 100, set the output pixel to 0, else if it's less than
+# 200, set it to 1, otherwise set it to 1.
+# Note that if any pixel value in myImage is nodata, the output pixel will be nodata
+con([myimage] < 100.0, 0, [myimage] < 200.0, 1, 2)
 ```

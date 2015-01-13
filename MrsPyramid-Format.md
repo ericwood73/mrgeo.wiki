@@ -7,5 +7,5 @@ MrsPyramid is based on the Tile Mapping System (TMS) concept described in [_Tile
 
 A MrsPyramid consists of metadata (file) and a series of MrsImage levels (files)
 
-![TMS Tiling Scheme | height = 100px ](images/TMS-picture.png)
+![TMS Tiling Scheme](images/TMS-picture.png =100x)
 

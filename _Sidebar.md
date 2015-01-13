@@ -11,7 +11,7 @@
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]
   * [[Map Algebra|Map-Algebra-Overview]]
-  * [[Map algebra reference|Map-algebra-rverview]]
+  * [[Map algebra reference|Map-algebra-reference]]
 - Data Providers
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]

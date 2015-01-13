@@ -8,6 +8,9 @@
     * Ingesting Imagery
     * Running Map Algebra
     * REST interface
+- Concepts
+  * MrsPyramid Format
+  * [[Map Algebra|Map-Algebra-Overview]]
 - Data Providers
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]

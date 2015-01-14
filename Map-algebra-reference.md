@@ -2,9 +2,9 @@ This page provides information about each of the map algebra functions available
 
 __Quick Links__
 * [Raster Math Operations](#raster-math-operations)
-* [Raster Comparison Operations](#rastercomparison)
-* [Logical Raster Operations](#logicalraster)
-* [Raster Functions](#rasterfunctions)
+* [Raster Comparison Operations](#raster-comparison-operations)
+* [Logical Raster Operations](#logical-raster-operations)
+* [Raster Functions](#raster-functions)
 
 # Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.
@@ -85,7 +85,7 @@ tan([MyImage])
 ```
 isNull([MyImage])
 ```
-# Raster Comparison Operations<a name="rastercomparison"/>
+# Raster Comparison Operations
 These operations compare each pixel of one image with either the corresponding pixel of another image or a constant (or another expression). The result is a single band image of type byte where the value is zero (0) if the condition is false, and one (1) if it is true. If an input pixel value is nodata, then the output pixel value will be set to nodata.
 
 * Less Than
@@ -135,7 +135,7 @@ These operations compare each pixel of one image with either the corresponding p
 [myImage1] ne [100.0]
 ```
 
-# Logical Raster Operations<a name="logicalraster"/>
+# Logical Raster Operations
 These operations compare each pixel value of one image with either the corresponding pixel value of another image or a constant value (or an expression that evaluates to an image or constant). A value of zero correlates to false, and any other value correlates to true. The output image is of type byte, and the value is zero (0) if the expression is false and one (1) if true.
 
 It is also important to note that if either input contains a nodata value, the result will also be nodata (which is defined as a byte value 255).
@@ -156,7 +156,7 @@ It is also important to note that if either input contains a nodata value, the r
 [myImage1] xor [myImage2]
 ```
 
-# Raster Functions<a name="rasterfunctions"/>
+# Raster Functions
 This section describes map algebra functions that produce raster output. The inputs vary by function, so they are described separately for each function.
 
 ## Con Function

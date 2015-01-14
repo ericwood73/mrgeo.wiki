@@ -1,12 +1,12 @@
 This page provides information about each of the map algebra functions available in MrGeo, including a description of the function and the parameters passed to it.
 
 __Quick Links__
-* [Raster Math Operations](#rastermath)
+* [Raster Math Operations](#raster-math-operations)
 * [Raster Comparison Operations](#rastercomparison)
 * [Logical Raster Operations](#logicalraster)
 * [Raster Functions](#rasterfunctions)
 
-# Raster Math Operations<a name="rastermath"/>
+# Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.
 
 The available operations are:

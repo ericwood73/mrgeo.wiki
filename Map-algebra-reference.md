@@ -202,3 +202,82 @@ con([myimage] < 100.0, 0, 1)
 # Note that if any pixel value in myImage is nodata, the output pixel will be nodata
 con([myimage] < 100.0, 0, [myimage] < 200.0, 1, 2)
 ```
+
+## Crop Function
+Crops the size of the input raster. The caller can choose for the crop to be either exact or fast. An exact crop will fill the tiles at the edges of the cropped area with nodata values in any pixels within those tiles that are outside the specified crop boundaries. A fast crop will not assign nodata values to the pixels outside of the crop boundaries. If the crop bounds are larger than the actual image bounds, the resulting image will be expanded with tiles containing nodata values. Note that the "fill" raster function is more suitable to use in cases where you're not actually cropping the input image on any side, but instead expanding the image.
+
+### Syntax
+```
+crop(image, minX, minY, maxX, maxY, [cropType])
+```
+### Parameters
+* image
+
+    MrGeo image to be cropped
+* minX
+
+    The minimum longitude in degrees (left edge of the crop area)
+* minY
+
+    The minimum latitude in degrees (bottom edge of the crop area)
+* maxX
+
+    The maximum longitude in degrees (right edge of the crop area)
+* maxY
+
+    The maximum latitude in degrees (top edge of the crop area)
+* cropType
+
+    This is an optional parameter. Choices are "FAST" or "EXACT". If unspecified, the default value is "FAST".
+
+### Examples:
+```
+crop([myimage], -93.3, 25.0, -91.0, 26.5)
+```
+
+## Fill Function
+Performs a "fill" operation on an input image, producing a result that matches the input (or adjusts the bounds to the bounds passed in) and fills in missing tiles with the fill value and existing nodata pixels replaced with the fill value.
+
+When the optional bounds are passed in, this operation will expand or shrink the image accordingly.
+
+When the fillType is "EXACT", new tiles around the four edges of the bounds will contain nodata values for pixels in those tiles that are outside the actual bounds. In "FAST" mode, those tiles will either retain their original pixel values (if the tile exists in the input image) or the fillValue if the tile is newly created.
+
+### Syntax
+```
+fill(image, fillValue, [minX, minY, maxX, maxY], [fillType])
+```
+### Parameters
+* image
+
+    MrGeo image to be filled
+* fillValue
+
+    The value with which to replace nodata pixel values and set all pixels in newly created tiles
+* minX (optional)
+
+    The minimum longitude in degrees (left edge of the bounds)
+* minY (optional)
+
+    The minimum latitude in degrees (bottom edge of the bounds)
+* maxX (optional)
+
+    The maximum longitude in degrees (right edge of the bounds)
+* maxY (optional)
+
+    The maximum latitude in degrees (top edge of the bounds)
+* fillType (optional)
+
+    Choices are "FAST" or "EXACT". If unspecified, the default value is "FAST".
+
+### Examples:
+```
+# Keep the original input image's bounds and just replace nodata values with 0.0
+fill([myimage], 0.0)
+
+# Change the bounds for the new image, and replace nodata values with 0.0. Use FAST fill type
+fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
+
+# Change the bounds for the new image, and replace nodata values with 0.0. Use EXACT fill type
+fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0, "EXACT")
+
+```

@@ -20,3 +20,11 @@ If you use the -e argument, the next argument must be the map algebra script its
 Regardless of which approach you choose for including your map algebra script, the -o argument is also required for passing the name to use for the output. If the output already exists, it will be overwritten.
 
 Enabling the building of pyramids is useful when you are producing output images that you want to be able to access later via TMS or WMS requests.
+
+Example:
+```
+mrgeo-cmd/src/main/scripts/mrgeo mapalgebra -e "result = slope([myElevation]);" -o "mySlope"
+
+# Using escape character for embedded quotes
+mrgeo-cmd/src/main/scripts/mrgeo mapalgebra -e "result = RasterizeVector([/mrgeo/vectors/myFeatures.shp], \"MASK\", \"15z\", -92.0, 38.0, -89.0, 41.0);" -o myOutput
+```

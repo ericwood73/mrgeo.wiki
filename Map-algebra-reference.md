@@ -79,6 +79,22 @@ cos([MyImage])
 ```
 tan([MyImage])
 ```
+* Logarithm
+
+    Produces an image of type float32 where the output pixel is the logarithm of the input pixel value.
+```
+# Compute the natural log of each pixel value
+log([MyImage])
+
+# Compute the log of the specified base for each pixel value. The base must be a number (not an image).
+log([myImage], base)
+```
+* Power
+
+    For each pixel in input1 and the corresponding pixel in input2, this function produces an image of type float32 where the output pixel is input1 raised to the input2 power.
+```
+pow([input1], [input2])
+```
 * isNull
 
     Produces an image of type byte where each pixel is set to either zero (0) if the corresponding input pixel is the nodata value defined for that image or one (1) otherwise. The output image will not contain any nodata values.
@@ -304,12 +320,45 @@ gaussianblur(image, sigma)
 gaussianblur([myimage], 250.0)
 ```
 
-## LaplacianFilterFunction
-## LeastCostPath Function
-## log Function
+## LaplacianFilter Function
+Applies a Laplacian kernel around each pixel in an input image using the specified sigma.
+
+### Syntax
+```
+LaplacianFilter(image, sigma)
+```
+### Parameters
+* image
+
+    MrGeo image to be blurred
+* sigma
+
+    The sigma to use for the Laplacian kernel in meters
+
+### Examples:
+```
+LaplacianFilter([myimage], 250.0)
+```
+
 ## pgQuery Function
-## pow Function
-## RasterBuffer Function
+Select data from Postgresql or PostGis database as a vector input for another Map Algebra operation that takes a vector input (like RasterizeVector).
+
+### Syntax
+```
+pgQuery(vectorSource, username, password, dbconnection)
+```
+### Parameters
+
+* vectorSource - This is a path in HDFS to a .sql file.
+* username - The database user name.
+* password - The database passoword.
+* dbconnection - The database connection string as required by Java Database Connectivity (JDBC)
+
+### Examples:
+```
+pgQuery([my.sql], "myUser", "myPassword", "jdbc:postgresql://localhost:5432/mydb")
+```
+
 ## RasterizeVector Function
 ## save Function
 ## slope Function

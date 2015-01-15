@@ -279,5 +279,37 @@ fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
 
 # Change the bounds for the new image, and replace nodata values with 0.0. Use EXACT fill type
 fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0, "EXACT")
-
 ```
+
+## gaussianblur Function
+Performs a blur by doing a weighted average over each pixel. The weighted average is determined by a gaussian kernel. The following rules also apply:
+* Any input null value is ignored and not included in weighting.
+* Only the first channel of the raster is processed.
+* The curvature of the Earth is accounted for by the kernel.
+
+### Syntax
+```
+gaussianblur(image, sigma)
+```
+### Parameters
+* image
+
+    MrGeo image to be blurred
+* sigma
+
+    The sigma to use for the gaussian kernel in meters
+
+### Examples:
+```
+gaussianblur([myimage], 250.0)
+```
+
+## LaplacianFilterFunction
+## LeastCostPath Function
+## log Function
+## pgQuery Function
+## pow Function
+## RasterBuffer Function
+## RasterizeVector Function
+## save Function
+## slope Function

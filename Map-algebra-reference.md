@@ -360,5 +360,91 @@ pgQuery([my.sql], "myUser", "myPassword", "jdbc:postgresql://localhost:5432/mydb
 ```
 
 ## RasterizeVector Function
+Converts the specified vector input into a raster output. The value assigned to output pixels is determined by the aggregation type specified as follows:
+
+* MASK - Paints a 0 to all pixels that intersect geometries. All other pixels receive the nodata value.
+* SUM - Sum the value of the specified attribute across all the intersecting geometries. All other pixels receive the nodata value.
+* LAST - Use the value from the specified attribute of the last intersecting geometry. All other pixels receive the nodata value. The ordering of the geometries is not defined and may change from one tile to the next.
+* MIN - Use the minimum value of the specified attribute from all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.
+* MAX - Use the maximum value of the specified attribute from all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.
+* AVERAGE - Use the average value of the specified attribute across all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.
+
+The bounds parameters determine the geographic size of the output image. The bounds parameters are optional, and if not provided, this function will do an initial scan of all features in the input to determine the minimum bounding rectangle. Given the time that requires, if you know the bounds, it would be faster to provide it in in the call.
+
+### Syntax
+```
+RasterizeVector(vectorInput, aggregationType, cellSize, [attribute], minX, minY, maxX, maxY)
+```
+### Parameters
+
+* vectorInput - This is an HDFS path to a vector source (.tsv, .csv, .shp file)
+* aggregationType - The type of aggregation to use for calculating individual pixel values when those pixels overlap features from the vectorInput. See the description of this function for details.
+* cellSize - Determines the pixel resolution of the output image. Specify a value in:
+  * meters, for example "30m"
+  * a specific zoom level, for example "15z"
+  * a value in degrees, for example "0.0000214577" or "0.0000214577d"
+* attribute - The name of the attribute to use for aggregation types that use the value of a specific attribute (see the description of this function for more information). For aggregation types that don't require an attribute, do not include this parameter.
+* minX (optional) - The left edge of the output image
+* minY (optional) - The bottom edge of the output image
+* maxX (optional) - The right edge of the output image
+* maxY (optional) - The top edge of the output image
+
+### Examples:
+```
+# The MASK aggregation type does not use an attribute from the features, so it must be left out
+RasterizeVector([/mrgeo/vectors/myFeatures.shp], "MASK", "15z", -92.0, 38.0, -89.0, 41.0)
+
+# The bounds are optional, but execution is slower because it has to scan the input features
+# and compute the minimum bounding rectangle
+RasterizeVector([/mrgeo/vectors/myFeatures.shp], "MASK", "15z")
+
+# The SUM aggregation type requires an attribute name
+RasterizeVector([/mrgeo/vectors/myFeatures.shp], "SUM", "15z", "field1", -92.0, 38.0, -89.0, 41.0)
+```
+
 ## save Function
+Saves the result of a map algebra expression to an named output. When a map algebra script is executed, the output specified only contains the result of the last map algebra expression that was executed. As a result, all of the intermediate results produced during the script execution is lost once the script completes. The save command provides a way for those intermediate results to be persisted as well.
+
+### Syntax
+```
+save(input, outputName, overwrite)
+```
+### Parameters
+
+* input - The data to be persisted (typically a previously assigned variable or an expression)
+* outputName - The name where the output is to be persisted. If that name is "myoutput" for example, then you could reference that in a map algebra script as "[myoutput]" if you need to use it later.
+* overwrite - Set to "true" or "false" depending on whether it should overwrite the outputName if it already exists
+
+### Examples:
+
+In the following script, the output of the map algebra script itself is a raster of 0's and 1's based on whether the slope at each pixel is 0 or greater than 0. In order to save the slope computation itself, include the "save" function call.
+```
+s = slope([myElevation]);
+save(s, "myElevationSlope", "true");
+result = con(slope > 0, 1, 0);
+```
+
 ## slope Function
+Computes the slope at each pixel using elevation input data.
+Takes a single band raster elevation input and calculates the slope as rise over run and returns that as a single band 32bit float raster. Slope is calculated using Horn's formula as described [here](http://www.cs.bgu.ac.il/~icbv071/Readings/1981-Horn-Hill_Shading_and_the_Reflectance_Map.pdf).
+
+If units for the output pixel values are not specified, the default units are degrees.
+
+### Syntax
+```
+slope(elevationInput, [units])
+```
+### Parameters
+
+* elevationInput - The elevation data from which to compute slope
+* units (optional) - The units of the pixel values in the output
+  * "deg"
+  * "rad"
+  * "gradient"
+  * "percent"
+
+### Examples:
+```
+slope([myElevation], "rad");
+```
+

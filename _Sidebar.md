@@ -4,7 +4,7 @@
   * [[Building MrGeo|MrGeo-Build-Instructions]]
   * Setting up a webserver
 - How to Use
-    * Command-line interface
+    * [[Command-line interface|Command-line-interface]]
     * Ingesting Imagery
     * Running Map Algebra
     * REST interface

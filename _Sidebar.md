@@ -10,6 +10,7 @@
     * REST interface
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]
+  * [[TMS Tiles Chart|TMS-Tiles-Chart]]
   * [[Map algebra overview|Map-Algebra-Overview]]
   * [[Map algebra reference|Map-algebra-reference]]
 - Data Providers

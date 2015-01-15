@@ -5,7 +5,7 @@
   * Setting up a webserver
 - How to Use
     * [[Command-line interface|Command-line-interface]]
-    * Ingesting Imagery
+    * [[Ingesting imagery|Ingesting-imagery]]
     * [[Running map algebra|Running-map-algebra]]
     * REST interface
 - Concepts

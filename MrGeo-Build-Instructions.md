@@ -81,12 +81,15 @@ For even more convenience, the `mvn-build` script checks for the existence of a 
 ####examples
 
 `build apache220`
+
 Builds for Apache Hadoop 2.2.0, uses defaults for all other options.  Note: uses MapReduce v1, not MapReduce v2 (YARN)
 
 `build cdh520 --yarn`
+
 Builds for Cloudera Hadoop 5.2.0, using YARN.
 
-`build apache220 --yarn --jv 1.7 --shade
+`build apache220 --yarn --jv 1.7 --shade`
+
 Builds for Apache Hadoop 2.2.0, using YARN, forcing Java 7, and creating shaded (jar with dependencies) jars as well
 
 ##clean
@@ -96,23 +99,40 @@ Builds for Apache Hadoop 2.2.0, using YARN, forcing Java 7, and creating shaded 
 #### examples
 
 `clean`
+
 Removes all build artifacts
 
 ##deploy
-`deploy` runs the Maven deploy 
+`deploy` runs the Maven deploy phase, which build and deploys MrGeo to a Maven Repository.  This can be used to release MrGeo into internal artifactory repositories
+
+#### examples
 
 ##eclipse
 
+`eclipse` generated the necessary .project and .classpath files for eclipse
+
+#### examples
+
 ##integration
+
+`integration` builds and runs the MrGeo integration tests
 
 ##rebuild
 
+`rebuild` combines the `clean` and `build` commands
+
 ##release
+
+`release` does what?
 
 ##shade
 
 ##test
 
+`test` builds and runs unit tests only
+
 ##verify
+
+`verify` builds and runs unit and integration tests
 
 ##version

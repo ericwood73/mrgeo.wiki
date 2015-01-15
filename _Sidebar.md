@@ -6,7 +6,7 @@
 - How to Use
     * [[Command-line interface|Command-line-interface]]
     * Ingesting Imagery
-    * Running Map Algebra
+    * [[Running map algebra|Running-map-algebra]]
     * REST interface
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]

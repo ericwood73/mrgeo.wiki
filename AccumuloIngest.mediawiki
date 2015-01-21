@@ -1,0 +1,4 @@
+=== MrGeo Ingest into Accumulo ===
+Ingesting into Accumulo is straight forward.  For the most part, the command line is no different then the ingest for MrGeo using HDFS.  The first thing that will need to happen is that Accumulo must be the primary data provider for MrGeo.  There is another help page for preparing this.
+
+== Setting up Accumulo == 

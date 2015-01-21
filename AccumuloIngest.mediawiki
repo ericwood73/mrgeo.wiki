@@ -47,6 +47,6 @@ This is what should be seen.  If this is not the case, make sure the setup is co
   Table: [junk] has been deleted. 
   mrgeo@accumulo> 
 
-
+If there is a problem with the deleting of the table created by this user, then make sure the user has the correct system privileges.  If the problem persists past that, then there is something more wrong in the Accumulo setup and it is out of the scope of the information here. 
 
 

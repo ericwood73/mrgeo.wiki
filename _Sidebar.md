@@ -16,4 +16,4 @@
 - Data Providers
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]
-  ** [[Accumulo Ingest|Accumulo-Ingest]]
+  * [[Accumulo Ingest|Accumulo-Ingest]]

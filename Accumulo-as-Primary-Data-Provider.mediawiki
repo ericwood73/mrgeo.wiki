@@ -4,5 +4,5 @@ This page is meant to be a guide to the Accumulo Data Provider interface for MrG
 === Working with MrGeo and Accumulo ===
 * The first step in working with Accumulo is to make [[AccumuloPrimaryDataStore|Accumulo the Primary Data Store]].
 * The second step is to make sure that [[AccumuloIncludeInBuild|Accumulo is included in the build.]].
-* Test out [[AccumuloIngest|ingest into Accumulo]].
+* Working with [[AccumuloIngest|ingest into Accumulo]].
 

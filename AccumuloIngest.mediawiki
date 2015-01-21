@@ -2,3 +2,4 @@
 Ingesting into Accumulo is straight forward.  For the most part, the command line is no different then the ingest for MrGeo using HDFS.  The first thing that will need to happen is that Accumulo must be the primary data provider for MrGeo.  There is another help page for preparing this.
 
 == Setting up Accumulo == 
+For the Accumulo Data Provider to work with an instance of Accumulo, there is nothing special to install.  The only thing that may be considered is to set up a special user in the Accumulo instance for geospatial images.  I recommend that this is done.  The main benefit of doing this is to essentially separate off the geospatial images for access and processing.

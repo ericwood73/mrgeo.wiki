@@ -2,7 +2,28 @@
 Ingesting into Accumulo is straight forward.  For the most part, the command line is no different then the ingest for MrGeo using HDFS.  The first thing that will need to happen is that Accumulo must be the primary data provider for MrGeo.  There is another help page for preparing this.
 
 == Setting up Accumulo == 
-For the Accumulo Data Provider to work with an instance of Accumulo, there is nothing special to install.  The only thing that may be considered is to set up a special user in the Accumulo instance for geospatial images.  It is recommended that this is done.  The main benefit of doing this is to essentially separate off the geospatial images for access and processing.  Inside the Accumulo shell as root
+For the Accumulo Data Provider to work with an instance of Accumulo, there is nothing special to install.  The only thing that may be considered is to set up a special user in the Accumulo instance for geospatial images.  It is recommended that this is done.  The main benefit of doing this is to essentially separate off the geospatial images for access and processing.  Inside the Accumulo shell as root:
+
   root@accumulo> createuser mrgeo
   Enter new password for 'mrgeo': *****
   Please confirm new password for 'mrgeo': *****
+
+Now, give the mrgeo user the right to create and delete tables:
+
+  root@accumulo> grant System.CREATE_TABLE -s -u mrgeo
+  root@accumulo> grant System.DROP_TABLE -s -u mrgeo
+
+Next, give the mrgeo user authorizations that will be needed for reading data.  These need to be a all the possible authorizations that will be used for data that goes into the tables.  Set this via a comma separated list:
+
+  root@accumulo> addauths A,B,C,FOO,BAR -u mrgeo
+
+Check your work:
+
+  root@accumulo> getauths -u mrgeo
+  FOO,C,A,B,BAR
+  root@accumulo> userpermissions -u mrgeo
+  System permissions: System.CREATE_TABLE, System.DROP_TABLE
+  Table permissions (!METADATA): Table.READ
+
+
+

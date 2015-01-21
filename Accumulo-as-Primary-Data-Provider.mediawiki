@@ -1,6 +1,6 @@
 This page is meant to be a guide to the Accumulo Data Provider interface for MrGeo.
 
-The first step in working with Accumulo is to make [[Accumulo as Primary Data Store|Accumulo as PrimaryDataStore]].
+The first step in working with Accumulo is to make [[AccumuloPrimaryDataStore|Accumulo as Primary Data Store]].
 
 This document describes how to make Accumulo the primary data store for the functionality of MrGeo.
 

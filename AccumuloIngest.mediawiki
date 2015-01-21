@@ -25,5 +25,28 @@ Check your work:
   System permissions: System.CREATE_TABLE, System.DROP_TABLE
   Table permissions (!METADATA): Table.READ
 
+If everything looks good at this point, log out of the root account and then test the log in with the mrgeo user account.  Next, try creating a table.
+
+  mrgeo@accumulo> createtable junk
+  mrgeo@accumulo junk> 
+
+Getting the prompt with the table name means things were successfully created.  Now, just confirm things look good:
+
+  mrgeo@accumulo junk> tablepermissions
+  Table.READ
+  Table.WRITE
+  Table.BULK_IMPORT
+  Table.ALTER_TABLE
+  Table.GRANT
+  Table.DROP_TABLE
+
+This is what should be seen.  If this is not the case, make sure the setup is correct for the user.  Assuming things are working correctly, get rid of the table:
+
+  mrgeo@accumulo junk> deletetable -t junk
+  deletetable { junk } (yes|no)? yes
+  Table: [junk] has been deleted. 
+  mrgeo@accumulo> 
+
+
 
 

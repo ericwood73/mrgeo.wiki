@@ -31,8 +31,8 @@ That now sets Accumulo as the primary data provider for MrGeo.
 === MrGeo Accumulo Configuration File ===
 Now, there needs to be an Accummulo configuration file for MrGeo.  Create a file $MRGEO_HOME/conf/mrgeo-accumulo.conf.  Add the following to the file.  It is mandatory to have the accumulo connection information in the file.  
 
-  accumulo.user = root
-  accumulo.password = secret
+  accumulo.user = mrgeo
+  accumulo.password = mrgeo
   accumulo.instance = accumulo
   accumulo.zookeepers = localhost:2181
   accumulo.viz = A|B

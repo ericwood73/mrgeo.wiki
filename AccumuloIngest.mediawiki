@@ -81,7 +81,7 @@ One thing that the Accumulo data provider works with is locality groups.  Inside
   8=8
   mrgeo@accumulo rome> 
 
-The most important locality group is the maximum zoom level.  So, a possible protective step may be to do all possible zoom levels of 24 down to 1.
+NOTE: The most important locality group is the maximum zoom level.  This is the case because the base zoom level will be used for analytics and derived layers.  However, display will be able to take advantage of locality groups as well.  So, a possible protective step may be to do all possible zoom levels of 24 down to 1.
 
 The table is now ready for ingest.
 

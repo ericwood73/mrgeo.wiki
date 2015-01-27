@@ -87,6 +87,22 @@ The table is now ready for ingest.
 
 == Running Ingest ==
 
+For Ingest to work properly, Accumulo must be the preferred data provider for the MrGeo environment.  There is a separate document on setting this up for the environment.
 
+=== Straight Ingest ==
 
- 
+Here is an example of a simple ingest to a table "rome" from the source image or "Rome".
+
+  mrgeo ingest -v -o rome /data/sourceImagery/Rome
+
+If everything is setup correctly, the command line will start a map reduce job.  This command line will also produce the "pyramid" for the image utilizing Accumulo.  It is possible to skip the pyramid step by adding a "-sp" to the command line.
+
+Note: If there are errors, try and resolve them.  On initial installs, or on new users, one issue that can come up may be a permissions issue inside HDFS.  The Accumulo Data Provider will use HDFS if the job is large and the choice of an Accumulo Bulk Ingest is performed.  This is easily solved, just make sure that the user running the job can write to the users home directory inside HDFS.  That will usually be: /user/[username]
+
+=== Ingest with Protections ===
+
+Within the MrGeo core, there is a mechanism for passing "Protection Levels" to the data providers.  This can be ignored or, like in the case of the Accumulo Data Provider, it can be used to ensure that data gets protections.  For MrGeo, what is passed down to the data provider is a string.  There is no interpretation or alteration.
+
+  mrgeo ingest -v -pl 'A|B|C' -o rome /data/sourceImagery/Rome
+
+Here, the "-pl" is used in the command line to set the Protection Level for data.  Once the map reduce ingest job is finished for the base layer, it is recommended to take a quick look inside Accumulo to ensure that the ingest put data in correctly and the protections are there correctly.

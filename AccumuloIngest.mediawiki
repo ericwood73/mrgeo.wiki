@@ -89,7 +89,7 @@ The table is now ready for ingest.
 
 For Ingest to work properly, Accumulo must be the preferred data provider for the MrGeo environment.  There is a separate document on setting this up for the environment.
 
-=== Straight Ingest ==
+=== Straight Ingest ===
 
 Here is an example of a simple ingest to a table "rome" from the source image or "Rome".
 

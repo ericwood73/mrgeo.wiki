@@ -4,10 +4,10 @@
   * [[Building MrGeo|MrGeo-Build-Instructions]]
   * Setting up a webserver
 - How to Use
-    * Command-line interface
-    * Ingesting Imagery
-    * Running Map Algebra
-    * REST interface
+    * [[Command-line interface|Command-line-interface]]
+    * [[Ingesting imagery|Ingesting-imagery]]
+    * [[Running map algebra|Running-map-algebra]]
+    * [[Web services|Web-services]]
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]
   * [[TMS Tiles Chart|TMS-Tiles-Chart]]

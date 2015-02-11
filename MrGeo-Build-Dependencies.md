@@ -58,7 +58,7 @@ The MrGeo cost distance capability relies on Apache Giraph. This functionality d
     mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2-tests -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0-tests.jar install:install-file
     ```
 
-1. There is also a custom Maven plugin the team built to make discovering jars easier. Download it from [our git wiki](pomtools-maven-plugin/pomtools-maven-plugin-0.1.tar.gz).  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
+1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.1.1, the team built to make discovering jars easier. Download it from [our git wiki](pomtools-maven-plugin/pomtools-maven-plugin-0.1.1.tar.gz).  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
     ```
-     mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
+     mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```

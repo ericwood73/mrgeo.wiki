@@ -39,17 +39,17 @@ The following steps make these dependencies available to Maven when building MrG
      mvn install:install-file  -Dfile=<PATH-TO_GEOTIFF-JAI.JAR> -DgroupId=geotiff -DartifactId=geotiff-jai -Dversion=0.0 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
 
-The MrGeo cost distance capability relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
+1. The MrGeo cost distance capability relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
 
-1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
+  1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
 
-1. cd to the Giraph source directory and build it:
+  1. cd to the Giraph source directory and build it:
 
     ```
     mvn -Phadoop_cdh4.1.2 -fae -DskipTests clean install
     ```
 
-1. And then install Giraph to your local repo:
+  1. And then install Giraph to your local repo:
     Note that the result of the Giraph build is that it installs giraph-core-1.0.0.jar to your local .m2 repository in the org/apache/giraph/giraph-core/1.0.0 directory. In order for the MrGeo build to work, it expects to find the JAR file with its classifier. The following command re-installs this same JAR file to your local repo with the classifier name. The same needs to be done with the Giraph core tests JAR.
 
     ```
@@ -62,3 +62,9 @@ The MrGeo cost distance capability relies on Apache Giraph. This functionality d
     ```
      mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
+
+### Cloudera 5.3.x Versions
+
+For some reason, Cloudera has left out the spark_yarn_2.10 jar from its CDH5.3.x maven repos. They _do_ exist in previous and more recent versions. To get around the problem, I had to download the spark release from Cloudera (located at http://archive.cloudera.com/cdh5/cdh/5/, specifically http://archive.cloudera.com/cdh5/cdh/5/spark-1.2.0-cdh5.3.2.tar.gz for CDH5.3.2). Unpacking the tar contains all the spark jars. Then take the spark_yarn_2.10 and load it into your local maven repo using a typical mvn install:install-file command.
+
+See [#18](../issues/18)

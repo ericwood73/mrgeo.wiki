@@ -39,7 +39,9 @@ The following steps make these dependencies available to Maven when building MrG
      mvn install:install-file  -Dfile=<PATH-TO_GEOTIFF-JAI.JAR> -DgroupId=geotiff -DartifactId=geotiff-jai -Dversion=0.0 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
 
-1. The MrGeo cost distance capability relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
+### Cost Distance
+
+1. If you are building MrGeo with cost distance capability, it relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
 
   1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
 
@@ -68,3 +70,9 @@ The following steps make these dependencies available to Maven when building MrG
 For some reason, Cloudera has left out the spark_yarn_2.10 jar from its CDH5.3.x maven repos. They _do_ exist in previous and more recent versions. To get around the problem, I had to download the spark release from Cloudera (located at http://archive.cloudera.com/cdh5/cdh/5/, specifically http://archive.cloudera.com/cdh5/cdh/5/spark-1.2.0-cdh5.3.2.tar.gz for CDH5.3.2). Unpacking the tar contains all the spark jars. Then take the spark_yarn_2.10 and load it into your local maven repo using a typical mvn install:install-file command.
 
 See [#18](../issues/18)
+
+### GeoWave
+
+When building MrGeo with GeoWave data provider support included, you need to make sure the GeoWave artifacts and dependencies are available. As of this writing, GeoWave is not available in maven central, however it is expected to become available in maven central in the future.
+
+If it is not in maven central when you build, then you will have to build and deploy GeoWave from source. Follow the build instructions at https://ngageoint.github.io/geowave/documentation.html#building-2 and install it into your local maven repository.

@@ -53,6 +53,7 @@ args:
   -v  --version <version>   - hadoop version to use (0.20.2)
   -y  --yarn                - use hadoop YARN (for hadoop 2+, instead of mr1)
   -sh --shade               - generate the shaded (jar with dependencies) jars
+  -g  --geowave             - build the GeoWave data provider
  
   all other args will be passed to maven directly
 ```

@@ -29,11 +29,6 @@ The following steps make these dependencies available to Maven when building MrG
     <repositories>
     ```
 
-1. Download `cpsuite.jar` from http://www.johanneslink.net/projects/cpsuite.jsp and manually install it to your local maven repository using the following command (making sure you are not in the MrGeo source directory):
-    ```
-    mvn install:install-file  -Dfile=<PATH-TO_CPSUITE.JAR> -DgroupId=cpsuite -DartifactId=cpsuite -Dversion=1.2.6 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
-    ```
-
 1. Download geotiff-jai.jar from http://sourceforge.net/projects/geotiff-jai/ and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
     ```
      mvn install:install-file  -Dfile=<PATH-TO_GEOTIFF-JAI.JAR> -DgroupId=geotiff -DartifactId=geotiff-jai -Dversion=0.0 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>

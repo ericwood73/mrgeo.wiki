@@ -49,7 +49,7 @@ The following steps make these dependencies available to Maven when building MrG
     ```
      mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
-    You will also need to add ```-Dpomtools.version=0.1.1``` to your build command
+    You will also need to add ```-Dpomtools-maven.version=0.1.1``` to your build command
 
 ### Cloudera 5.3.x Versions
 

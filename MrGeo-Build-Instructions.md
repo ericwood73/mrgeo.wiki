@@ -23,6 +23,13 @@ build type:
   apache104 - Apache hadoop, version 1.0.4
   apache112 - Apache hadoop, version 1.1.2
   apache220 - Apache hadoop, version 2.2.0
+  apache230 - Apache hadoop, version 2.3.0
+  apache240 - Apache hadoop, version 2.4.0
+  apache241 - Apache hadoop, version 2.4.1
+  apache250 - Apache hadoop, version 2.5.0
+  apache251 - Apache hadoop, version 2.5.1
+  apache252 - Apache hadoop, version 2.5.2
+  apache260 - Apache hadoop, version 2.6.0
   cdh3u1    - Cloudera hadoop 3 update 1
   cdh3u4    - Cloudera hadoop 3 update 4
   cdh3u5    - Cloudera hadoop 3 update 5
@@ -31,7 +38,14 @@ build type:
   cdh460    - Cloudera hadoop 4.6.0
   cdh470    - Cloudera hadoop 4.7.0
   cdh510    - Cloudera hadoop 5.1.0
+  cdh513    - Cloudera hadoop 5.1.3
   cdh520    - Cloudera hadoop 5.2.0
+  cdh521    - Cloudera hadoop 5.2.1
+  cdh530    - Cloudera hadoop 5.3.0
+  cdh531    - Cloudera hadoop 5.3.1
+  cdh532    - Cloudera hadoop 5.3.2
+  cdh533    - Cloudera hadoop 5.3.3
+  cdh540    - Cloudera hadoop 5.4.0
   mapr      - mapr hadoop
 phase:
   build     - build a deployable version
@@ -51,15 +65,17 @@ args:
   -v  --version <version>   - hadoop version to use (0.20.2)
   -y  --yarn                - use hadoop YARN (for hadoop 2+, instead of mr1)
   -sh --shade               - generate the shaded (jar with dependencies) jars
- 
+  -g  --geowave             - build the GeoWave data provider
+
   all other args will be passed to maven directly
+
 ```
 
 _**NOTE:**  The Hadoop versions supported expands all the time.  Run with the `--help` option to see the complete, up-to-date versions_
 
 _**NOTE:** The `mvn-build` script prints the  Maven command it is executing so you can reference what is actually happening in the build system._
 
-Of course, even running that script can be a pain, so there are convenience scripts at the top-level for building MrGeo, running unit tests, running integration tests, generating Eclipse projects, etc. in the top-level MrGeo directory. There are "build", "test", "verify", and "eclipse" respectively. 
+Of course, even running that script can be a pain, so there are convenience scripts at the top-level for building MrGeo, running unit tests, running integration tests, generating Eclipse projects, etc. in the top-level MrGeo directory. There are "build", "test", "verify", and "eclipse" respectively.
 
 Run the build script as follows from the top-level directory of MrGeo. Note that the cdh470 argument can be replaced based on the version of hadoop you run against. Available options are cdh450, cdh460, cdh470, cdh510 and cdh520. The arguments for skipping the dataprovider tests bypass the testing of the Accumulo data provider. The -jv argument tells the script to use Java 7.
 
@@ -67,7 +83,7 @@ Run the build script as follows from the top-level directory of MrGeo. Note that
 
 If you are using YARN, then include an additional argument to the above command, "--yarn".
 
-The "test", "verify" and "eclipse" scripts all take the same set of arguments as the "build" script. 
+The "test", "verify" and "eclipse" scripts all take the same set of arguments as the "build" script.
 
 For even more convenience, the `mvn-build` script checks for the existence of a `MRGEO_BUILD_OPTIONS` environment variable for obtaining the arguments to use. This enables running the scripts without re-typing all of the arguments each time.
 

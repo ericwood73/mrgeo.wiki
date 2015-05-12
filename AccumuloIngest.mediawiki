@@ -15,7 +15,7 @@ Now, give the mrgeo user the right to create and delete tables:
 
 Next, give the mrgeo user authorizations that will be needed for reading data.  These need to be a all the possible authorizations that will be used for data that goes into the tables.  Set this via a comma separated list:
 
-  root@accumulo> addauths A,B,C,FOO,BAR -u mrgeo
+  root@accumulo> addauths -s A,B,C,FOO,BAR -u mrgeo
 
 Check your work:
 

@@ -1,5 +1,7 @@
 # Building MrGeo
 
+Before attempting to build MrGeo, please be sure you have set up its dependencies as described in [[Dependencies|MrGeo-Build-Dependencies]].
+
 MrGeo uses Maven as its build system.  The Maven POMs are fairly complex and need many different arguments.  To make building simpler, there is a build script, `scripts/mvn-build`, to make development easier.
 
 Here is the result of `scripts/mvn-build --help`:
@@ -68,7 +70,6 @@ args:
   -g  --geowave             - build the GeoWave data provider
 
   all other args will be passed to maven directly
-
 ```
 
 _**NOTE:**  The Hadoop versions supported expands all the time.  Run with the `--help` option to see the complete, up-to-date versions_

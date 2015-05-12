@@ -1,6 +1,6 @@
 # Setting Up Dependencies
 
-MrGeo uses Maven to download most dependencies from standard repositories.  There are some dependencies, however,  not available in the standard repositories, and some dependencies are not available in any repository. 
+MrGeo uses Maven to download most dependencies from standard repositories.  There are some dependencies, however,  not available in the standard repositories, and some dependencies are not available in any repository.
 
 The following steps make these dependencies available to Maven when building MrGeo.
 
@@ -55,10 +55,18 @@ The following steps make these dependencies available to Maven when building MrG
     mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2-tests -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0-tests.jar install:install-file
     ```
 
-1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.1.1, the team built to make discovering jars easier. Download it from [our git wiki](pomtools-maven-plugin/pomtools-maven-plugin-0.1.1.tar.gz).  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
+1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.1.2, the team built to make discovering jars easier.  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
+
+    Due to breaking API changes between maven 3.0.x and 3.1.x, there are two versions of this plugin.  If you are using Maven version 3.1.x and above, download the plugin from [our git wiki](pomtools-maven-plugin/pomtools-maven-plugin-0.1.2.tar.gz)
+
+    ```
+     mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.2 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
+
+    If you are using Maven 3 prior to 3.1.x, download the [older version](pomtools-maven-plugin/pomtools-maven-plugin-0.1.1.tar.gz)
     ```
      mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
+    You will also need to add ```-Dpomtools.version=0.1.1``` to your build command
 
 ### Cloudera 5.3.x Versions
 

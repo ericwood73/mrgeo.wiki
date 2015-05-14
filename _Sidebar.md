@@ -15,5 +15,6 @@
   * [[Map algebra overview|Map-Algebra-Overview]]
   * [[Map algebra reference|Map-algebra-reference]]
 - Data Providers
+  * Overview
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]

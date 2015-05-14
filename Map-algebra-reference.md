@@ -219,6 +219,54 @@ con([myimage] < 100.0, 0, 1)
 con([myimage] < 100.0, 0, [myimage] < 200.0, 1, 2)
 ```
 
+## CostDistance Function
+
+CostDistance calculates the cost starting from a source point to all other accessible pixels given the friction surface and a maxCost parameter. The following rules apply:
+
+ * Any null or negative value in the friction surface is considered impassible
+ * The cost raster is assumed to be cost per meter not cost per pixel.
+ * The curvature of the Earth is accounted for so that the cost in the East/West direction will be different (usually smaller) than the North/South direction.
+
+Cost Distance uses queen's movement (cost can be calculated to any of a pixel's eight neighbors). To calculate the cost of a destination pixel given a source pixel the following steps are applied:
+
+ * The friction surface is transformed from a one band friction in cost per meter to a 2 band surface where the first band is cost per pixel in width (longitude) and the second band is cost per pixel in height (latitude). When used with the following process it results in an approximate result for the diagonal calculations.
+
+ * The transformed friction surface is then used to calculate the cost between two pixels in the following ways:
+
+```
+    fhs = source friction horizontal + destination friction horizontal
+    fvs = source friction vertical + destination friction vertical
+    destination cost = source cost + sqrt(fhs * fhs + fvs * fvs) / 2
+```
+
+### Syntax
+```
+CostDistance(sourcePoint, [zoomLevel], friction, [maxCost])
+```
+
+### Parameters
+* sourcePoint
+
+    Specifies the point from which the cost distance is calculated. This must be an InlineCsv function call - see the example as well as the description of InlineCsv for more information
+* zoomLevel
+
+    This optional parameter specifies the zoom level of the output raster. If not specified, the maximum zoom level of the input friction image will be used.
+* friction
+
+    The friction image with pixel values in cost per meter.
+* maxCost
+
+    Calculate cost out to a maximum of this value. No cost limit if this parameter is not provided or assigned to a value < 0.
+
+### Examples:
+```
+# Define the starting point for cost distance using InlineCsv
+srcPoint = InlineCsv("GEOMETRY", "'POINT(66.67 34.04)'");
+friction = [/mrgeo/images/myfriction];
+# Uses the maxzoom level of the friction surface and max cost of 30000
+result = CostDistance(srcPoint, friction, 30000);
+```
+
 ## Crop Function
 Crops the size of the input raster. The caller can choose for the crop to be either exact or fast. An exact crop will fill the tiles at the edges of the cropped area with nodata values in any pixels within those tiles that are outside the specified crop boundaries. A fast crop will not assign nodata values to the pixels outside of the crop boundaries. If the crop bounds are larger than the actual image bounds, the resulting image will be expanded with tiles containing nodata values. Note that the "fill" raster function is more suitable to use in cases where you're not actually cropping the input image on any side, but instead expanding the image.
 

@@ -70,6 +70,78 @@ The HTTP response contains the requested MrGeo image in the specified format bas
 
 # Job Endpoints
 
+## GET /mrgeo/job
+
+Produces application/json
+
+### Query Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| pagesize | no | Defines the number of jobs to return for each page. Default value is 20. |
+| start | no | Specifies the index of the first job to display. Defaults to 1 to show the first page. |
+
+### Description
+
+Returns JSON containing job status information for one page of jobs. The caller controls the page size using the "pagesize" request parameter.
+
+### Response Content
+
+The response JSON looks like:
+
+```
+{
+  "nextURL": "http://localhost:8080/mrgeo/job?pagesize=1&start=3",
+  "jobInfo": [
+    {
+      "type": null,
+      "jobId": 1,
+      "statusUrl": "http://localhost:8080/mrgeo/job/1",
+      "jobState": {
+        "jobFinished": true,
+        "startTime": 1431965590281,
+        "percent": 100,
+        "message": null,
+        "duration": 16225,
+        "state": "Complete"
+      },
+      "name": "MapAlgebra job dcj_test",
+      "buildPyramid": {
+        "taskFinished": true,
+        "startTime": 1431965606506,
+        "percent": 100,
+        "message": null,
+        "duration": 18164,
+        "state": "Complete"
+      }
+    },
+    {
+      "type": null,
+      "jobId": 2,
+      "statusUrl": "http://localhost:8080/mrgeo/job/2",
+      "jobState": {
+        "jobFinished": true,
+        "startTime": 1431965614082,
+        "percent": 100,
+        "message": null,
+        "duration": 14251,
+        "state": "Complete"
+      },
+      "name": "MapAlgebra job dcj_test",
+      "buildPyramid": {
+        "taskFinished": true,
+        "startTime": 1431965628333,
+        "percent": 100,
+        "message": null,
+        "duration": 16126,
+        "state": "Complete"
+      }
+    }
+  ],
+  "prevURL": null
+}
+```
+
 # WMS
 
 # TMS

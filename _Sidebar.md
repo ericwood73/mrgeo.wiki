@@ -7,7 +7,7 @@
     * [[Command-line interface|Command-line-interface]]
     * [[Ingesting imagery|Ingesting-imagery]]
     * [[Running map algebra|Running-map-algebra]]
-    * [[Web services|Web-services]]
+    * [[Web services|Web-Services-REST-API]]
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]
   * [[TMS Tiles Chart|TMS-Tiles-Chart]]

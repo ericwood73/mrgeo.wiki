@@ -58,35 +58,15 @@ Produces image/*
 | bbox | no | Provide the bounding box in the requested SRS using comma-separated values minX,minY,maxX,maxY. Default value is the entire world. |
 | width | no | The width of the image to return in pixels. Default is 600. |
 | height | no | The height of the image to return in pixels. Default is 400 |
-| color-scale-name | no | The name of the color scale to apply to the image. Cannot be combined with the color-scale parameter. |
-| color-scale | no | Provide the explicit JSON definition for a specific color scale you wish to use. Cannot be combined with color-scale-name. More information below in the description section. |
+| color-scale-name | no | The name of the color scale to apply to the image. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-gree-log", "rainbowish", "rainbow-transparent", and "rainbow". This parameter is not used when the output format is tif or geotif. |
 | min | no | The minimum value of the color scale range. Defaults to 0.0. Applies when the specified color scale uses Min/Max scaling. |
 | max | no | The maximum value of the color scale range. Defaults to 10.0. Applies when the specified color scale uses Min/Max scaling. |
 | srs | no | The SRS to use for the output image. The image will be resampled when the SRS parameter is used if the SRS is not EPSG:4326. By default it is EPSG:4326. |
 | zoom-level | no | The zoom level of the MrGeo image from which to generate the output image. If not specified, it uses the max zoom level for that image. This is only used for the kml output image type. |
 
-
 ### Description
 
-Returns the image in the response content for the MrGeo image specified in the endpoint request based on the query parameters passed in.
-
-When using color-scale, the JSON should be formatted as:
-```
-{
-  "Scaling": "Absolute",
-  "ReliefShading": "true",
-  "Interpolate": "true",
-  "ForceValuesIntoRange": "true",
-  "NullColor" : {
-    "color": "0, 0, 0",
-    "opacity": "255"
-  },
-  "Colors: : [
-    { "color": "10, 10, 10", "opacity": "255" },
-    { "color": "20, 20, 20", "opacity": "255" }
-  ]
-}
-```
+The HTTP response contains the requested MrGeo image in the specified format based on the query parameters in the HTTP request. When tif/tiff or geotif/geotiff formats are requested, the resulting image contains the raw pixel values from the MrGeo image rather than color scaled pixel values.
 
 # Job Endpoints
 

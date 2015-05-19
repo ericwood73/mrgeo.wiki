@@ -229,5 +229,129 @@ The response JSON looks like:
 
 # TMS
 
-# Version Information
+# Miscellaneous
 
+## GET /About
+
+Produces application/xml
+
+### Parameters
+
+None
+
+### Description
+
+Returns XML with information about the MrGeo system.
+
+### Response Content
+
+The returned XML contains elements for the MrGeo configuration settings from mrgeo.conf (which resides in $MRGEO_HOME/conf). The response also contains XML elements for each of the map algebra functions available in the system.
+
+A sample response looks like:
+```
+    <About name="mrgeo-services" version="" imagebase="/mrgeo/images" user="*unknown*">
+      <Properties>
+        <Property name="use.kryo.serialization" value="false" />
+        <Property name="kml.base" value="/mrgeo/kml" />
+        <Property name="db.path" value="/tmp/mrgeo-services-db" />
+        <Property name="org.mrgeo.resources.WmsGenerator.permits" value="9999" />
+        <Property name="legion.processortype.preference" value="GPU" />
+        <Property name="distributed.base" value="/mrgeo/jars" />
+        <Property name="base.url" value="http://localhost:8080/mrgeo/" />
+        <Property name="mrsimage.tilesize" value="512" />
+        <Property name="cluster" value="yarn" />
+        <Property name="image.base" value="/mrgeo/images" />
+        <Property name="colorscale.base" value="/mrgeo/color-scales" />
+        <Property name="tsv.base" value="/mrgeo/tsv" />
+        <Property name="vector.base" value="/mrgeo/vectors" />
+      </Properties>
+      <MapAlgebra>
+        <Operation name="!" />
+        <Operation name="!=" />
+        <Operation name="&amp;" />
+        <Operation name="&amp;&amp;" />
+        <Operation name="*" />
+        <Operation name="+" />
+        <Operation name="-" />
+        <Operation name="/" />
+        <Operation name="&lt;" />
+        <Operation name="&lt;=" />
+        <Operation name="&lt;>" />
+        <Operation name="==" />
+        <Operation name=">" />
+        <Operation name=">=" />
+        <Operation name="BuildPyramid" />
+        <Operation name="CostDistance" />
+        <Operation name="FilterByColumn" />
+        <Operation name="InlineCsv" />
+        <Operation name="LeastCostPath" />
+        <Operation name="RandomSample" />
+        <Operation name="RandomizeVector" />
+        <Operation name="RasterizeVector" />
+        <Operation name="RenderedImage" />
+        <Operation name="Resource" />
+        <Operation name="SplitVector" />
+        <Operation name="UMinus" />
+        <Operation name="VectorBuffer" />
+        <Operation name="VectorReader" />
+        <Operation name="VectorizeRaster" />
+        <Operation name="^=" />
+        <Operation name="abs" />
+        <Operation name="and" />
+        <Operation name="aspect" />
+        <Operation name="boundary" />
+        <Operation name="changeClassification" />
+        <Operation name="con" />
+        <Operation name="convexhull" />
+        <Operation name="cos" />
+        <Operation name="crop" />
+        <Operation name="eq" />
+        <Operation name="fill" />
+        <Operation name="ge" />
+        <Operation name="gt" />
+        <Operation name="gte" />
+        <Operation name="isNull" />
+        <Operation name="le" />
+        <Operation name="log" />
+        <Operation name="lt" />
+        <Operation name="lte" />
+        <Operation name="mosaic" />
+        <Operation name="ne" />
+        <Operation name="or" />
+        <Operation name="pgQuery" />
+        <Operation name="pow" />
+        <Operation name="sin" />
+        <Operation name="slope" />
+        <Operation name="tan" />
+        <Operation name="xor" />
+        <Operation name="|" />
+        <Operation name="||" />
+      </MapAlgebra>
+    </About>
+```
+
+## GET /version
+
+Produces application/json
+
+### Parameters
+
+None
+
+### Description
+
+Returns JSON with MrGeo version information.
+
+### Response Content
+
+A sample response looks like:
+```
+{
+  "name": "mrgeo-services",
+  "version": "0.5.0-cdh4.7.0-mr1-SNAPSHOT",
+  "revision": "",
+  "build": "",
+  "buildTime": "20150519-0547",
+  "packaging": "No packaging information"
+}
+```

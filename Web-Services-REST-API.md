@@ -17,6 +17,12 @@ export MRGEO_HOME=<absolute path to MrGeo install directory>
 cd $MRGEO_HOME
 bin/mrgeo webserver
 ```
+__Quick Links__
+* [Raster Endpoints](#raster-endpoints)
+* [Job Endpoints](#job-endpoints)
+* [Web Map Service Endpoints](#web-map-service-endpoints)
+* [Tile Map Service Endpoints](#tile-map-service-endpoints)
+* [Miscellaneous Endpoints](#miscellaneous-endpoints)
 
 # Raster Endpoints
 
@@ -225,7 +231,7 @@ The response JSON looks like:
    - the "state" property contains one of "Complete", "Failed", "Pending", "Running" or "Cancelled".
    - the "duration" property contains the number of seconds that the build pyramid has been executing so far or the total execution time in seconds if taskFinished is true.
 
-# Web Map Service (WMS)
+# Web Map Service Endpoints
 
 MrGeo implements a portion of the standard OGC Web Map Service (WMS) plus a couple of extensions useful for MrGeo. This section will describe the portions of the WMS implemented within MrGeo. Refer to the OGC documentation at http://www.opengeospatial.org/standards/wms.
 
@@ -302,7 +308,7 @@ Returns the requested tile for the requested image. If the requested format is t
 
 The tile image bytes are stored in the response content.
 
-# TMS
+# Tile Map Service Endpoints
 
 ## GET /tms
 
@@ -355,7 +361,7 @@ Returns an image of the specific tile requested. The image is colorized based on
 
 Writes the image bytes to the response content in the requested format.
 
-# Miscellaneous
+# Miscellaneous Endpoints
 
 ## GET /About
 

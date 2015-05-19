@@ -251,7 +251,7 @@ The FORMAT parameter that is part of the standard WMS GetCapabilities request is
 
 Produces image/* (depends on the FORMAT query parameter)
 
-#### Additional Query Parameters
+### Additional Query Parameters
 
 | Parameter Name | Required | Description |
 | -------------- | -------- | ----------- |
@@ -283,7 +283,7 @@ Only applicable to version 1.4.0 requests. Returns tiling information about all 
 
 Produces image/* (depends on the FORMAT query parameter)
 
-#### Additional Query Parameters
+### Additional Query Parameters
 
 | Parameter Name | Required | Description |
 | -------------- | -------- | ----------- |
@@ -303,6 +303,57 @@ Returns the requested tile for the requested image. If the requested format is t
 The tile image bytes are stored in the response content.
 
 # TMS
+
+## GET /tms
+
+### Query Parameters
+
+### Description
+
+Returns XML describing basic information about the MrGeo TMS.
+
+### Response Content
+
+Produces text/xml response content that looks like:
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Services>
+  <TileMapService href="http://localhost:8080/mrgeo/tms/1.0.0" title="MrGeo Tile Map Service" version="1.0.0"/>
+</Services>
+```
+
+## GET /tms/1.0.0/{image-name}/{z}/{x}/{y}.{format}
+
+Produces image/*
+
+### Path Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| image-name | yes | The name of the MrGeo image for which to return a tile. |
+| z | yes | The zoom level of the tile to be returned. If the zoom level does not exist for the image, and error is returned. |
+| x | yes | The desired tile's x coordinate within the specified zoom level. Tile x coordinates are numbered beginning with 0 from left to right. |
+| y | yes | The desired tile's y coordinate within the specified zoom level. Tile y coordinates are numbered beginning with 0 from bottom to top. |
+| FORMAT | yes | The image format to be returned (one of jpeg, png, tiff or geotiff). The Content-Type header of the response is set to the corresponding value (e.g. image/png, image/jpeg, etc...) |
+
+### Query Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| color-scale-name | no | The name of the color scale to apply to the output image. This is not used if the format is tiff or geotiff or if the MrGeo image has either 3 bands or 4 bands. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-gree-log", "rainbowish", "rainbow-transparent", and "rainbow". |
+| min | no | The minimum value to use for the MinMax range of the color scale. |
+| max | no | The maximum value to use for the MinMax range of the color scale. |
+| maskMax | no | The maximum pixel value from the mask image for which to allow source pixel data to be copied. |
+| mask | no | The name of a MrGeo image to use as a mask. |
+
+### Description
+
+Returns an image of the specific tile requested. The image is colorized based on the color-scale parameter unless the format is tiff or geotiff in which case raw pixel data is copied to the output image. When a mask image is used, for each band in the mask, if the mask pixel value is NoData or the mask pixel value > maskMax, then the source pixel data for each source band will be set to the source NoData value for that band. Otherwise, it will copy the source pixel to the output (subject to colorizing with the color-scale afterward).
+
+### Response Content
+
+Writes the image bytes to the response content in the requested format.
 
 # Miscellaneous
 

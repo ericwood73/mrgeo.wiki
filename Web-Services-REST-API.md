@@ -279,6 +279,29 @@ Produces application/xml
 
 Only applicable to version 1.4.0 requests. Returns tiling information about all available MrGeo images. It does not yet support the "layers" query parameter that is part of the spec for describing tiles for specific images. Refer to the OGC documentation for WMS 1.4.0 for information about the response from this request.
 
+## GET or POST /wms?SERVICE=WMS&REQUEST=GetTile&VERSION=1.4.0
+
+Produces image/* (depends on the FORMAT query parameter)
+
+#### Additional Query Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| LAYER | yes | The name of the MrGeo image being requested. |
+| STYLE | no | The name of the style to use when rendering the image. The default style is a grayscale gradient. |
+| FORMAT | yes | The image format to be returned (one of jpeg, png, tiff or geotiff). The Content-Type header of the response is set to the corresponding value (e.g. image/png, image/jpeg, etc...) |
+| SCALE | yes | The resolution of each pixel in the output image. |
+| TILEROW | yes | The row number of the tile being requested. This value must be within the range returned for this image from the DescribeTiles request. |
+| TILECOL | yes | The column number of the tile being requested. This value must be within the range returned for this image from the DescribeTiles request. |
+
+### Description
+
+Returns the requested tile for the requested image. If the requested format is tiff or geotiff, the returned image pixels will contain the raw pixel values. For other formats, the returned image will be colorized based on the style request parameter. The CRS request parameter that is part of the OGC standard is ignored. Output images are always CRS-84.
+
+### Response Content
+
+The tile image bytes are stored in the response content.
+
 # TMS
 
 # Miscellaneous

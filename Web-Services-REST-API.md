@@ -4,13 +4,13 @@ The REST endpoints documented here are shown with their relative paths. In many 
 http://myserver:8080/mrgeo
 ```
 
-In fact, if you run the simple web server included in MrGeo, the URL will be:
+If you run the stand-alone web server included in MrGeo from the command line, the URL will be:
 
 ```
 http://localhost:8080/mrgeo
 ```
 
-In either case, append the relative endpoint for the request you wish to make (documented below) to the appropriate context URL above. Keep in mind that the port and context are specific to how MrGeo is deployed to your web server. If you are using the stand-alone web server from the MrGeo command line, you can control the port number on which it listens, and the default is 8080. To start the stand-alone web server, go to a command prompt and execute the following:
+Append the relative endpoint for the request you wish to make (documented below) to the appropriate context URL above. Keep in mind that the port and context are specific to how MrGeo is deployed to your web server. If you are using the stand-alone web server from the MrGeo command line, you can control the port number on which it listens, and the default is 8080. To start the stand-alone web server, go to a command prompt and execute the following:
 
 ```
 export MRGEO_HOME=<absolute path to MrGeo install directory>
@@ -247,7 +247,7 @@ This endpoint returns the capabilities of the WMS, including all of the layers a
 
 The FORMAT parameter that is part of the standard WMS GetCapabilities request is ignored. MrGeo always returns XML format.
 
-## GET/POST /wms?SERVICE=WMS&REQUEST=GetMap
+## GET or POST /wms?SERVICE=WMS&REQUEST=GetMap
 
 Produces image/* (depends on the FORMAT query parameter)
 
@@ -270,6 +270,14 @@ Returns an image scaled based on the srs/crs, bbox and width/height parameter va
 ### Response Content
 
 The image bytes are stored in the response content.
+
+## GET or POST /wms?SERVICE=WMS&REQUEST=DescribeTiles&VERSION=1.4.0
+
+Produces application/xml
+
+### Description
+
+Only applicable to version 1.4.0 requests. Returns tiling information about all available MrGeo images. It does not yet support the "layers" query parameter that is part of the spec for describing tiles for specific images. Refer to the OGC documentation for WMS 1.4.0 for information about the response from this request.
 
 # TMS
 

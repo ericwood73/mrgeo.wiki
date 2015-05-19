@@ -34,7 +34,7 @@ Produces application/json
 
 ### Description
 
-Use this endpoint to execute a map algebra script that produces an image. The request content should be set to the map algebra script to execute. The {image name} in the URL path should be replaced with the name of the output image (best to use alphanumeric, dash, underscore only). After this job completes successfully, you can refer to the output image in future map algebra scripts by including the name you assigned to it in square brackets. For example, if your URL looks like "http://localhost:8080/mrgeo/raster/My-Raster/mapalgebra", then after this map algebra completes successfully, you can refer to that output image in a future map algebra script by using "[My-Raster]".
+Use this endpoint to create a new MrGeo image by executing map algebra script. The request content should be set to the map algebra script to execute. The {image name} in the URL path should be replaced with the name of the output image (best to use alphanumeric, dash, underscore only). After this job completes successfully, you can refer to the output image in future map algebra scripts by including the name you assigned to it in square brackets. For example, if your URL looks like "http://localhost:8080/mrgeo/raster/My-Raster/mapalgebra", then after this map algebra completes successfully, you can refer to that output image in a future map algebra script by using "[My-Raster]".
 
 This endpoint submits a job to the server to execute the map algebra and returns JSON containing information about that job. The caller can then use the job endpoints to monitor progress and determine when the job completes or fails. If a protectionLevel parameter is provided, that value will be assigned to the output image's protection level.
 

@@ -225,7 +225,51 @@ The response JSON looks like:
    - the "state" property contains one of "Complete", "Failed", "Pending", "Running" or "Cancelled".
    - the "duration" property contains the number of seconds that the build pyramid has been executing so far or the total execution time in seconds if taskFinished is true.
 
-# WMS
+# Web Map Service (WMS)
+
+MrGeo implements a portion of the standard OGC Web Map Service (WMS) plus a couple of extensions useful for MrGeo. This section will describe the portions of the WMS implemented within MrGeo. Refer to the OGC documentation at http://www.opengeospatial.org/standards/wms.
+
+There is a single endpoint for WMS requests, however the REQUEST query parameter supports multiple options that produce different types of responses, so those are documented individually in the following sub-sections. For all requests, the SERVICE query parameter must be set to "SERVICE" as shown in each of the endpoint URL's.
+
+## GET/POST /wms?SERVICE=WMS&REQUEST=GetCapabilities
+
+Produces application/xml
+
+#### Additional Query Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| version | no | The OGC WMS version to use for GetCapabilities. Defaults to 1.1.0 |
+
+### Description
+
+This endpoint returns the capabilities of the WMS, including all of the layers available (each MrGeo image is a WMS layer), and the styles available. The returned styles are the color scale names available in the HDFS path /mrgeo/color-scales.
+
+The FORMAT parameter that is part of the standard WMS GetCapabilities request is ignored. MrGeo always returns XML format.
+
+## GET/POST /wms?SERVICE=WMS&REQUEST=GetMap
+
+Produces image/* (depends on the FORMAT query parameter)
+
+#### Additional Query Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| layers | yes | The name of the MrGeo image being requested. Typically in a WMS, this parameter allows multiple layer names separated by commas, but MrGeo only supports one. |
+| styles | no | The name of the style to use when rendering the image. The available styles are returned from the GetCapabilities WMS request. |
+| srs or crs | no | The SRS/CRS to apply to the specified BBOX. The returned image is projected to this srs/crs. Defaults to EPSG:4326 (WGS-84). |
+| BBOX | yes | The bounds of the source image to use for creating the output image. Must be specified in the same srs/crs as the srs/crs query parameter. |
+| FORMAT | yes | The image format to be returned (one of jpeg, png, tiff or geotiff). The Content-Type header of the response is set to the corresponding value (e.g. image/png, image/jpeg, etc...) |
+| WIDTH | yes | The width in pixels of the returned image. If the value is too large, an error may result. |
+| HEIGHT | yes | The height in pixels of the returned image. If the value is too large, an error may result. |
+
+### Description
+
+Returns an image scaled based on the srs/crs, bbox and width/height parameter values passed in. The image coloring is determined by the style request parameter. If the requested format is tiff or geotiff, no style is applied - the raw pixels values are returned in the image.
+
+### Response Content
+
+The image bytes are stored in the response content.
 
 # TMS
 

@@ -26,11 +26,17 @@ __Quick Links__
 
 # Raster Endpoints
 
-## PUT /raster/{image name}/mapalgebra
+## PUT /raster/{image-name}/mapalgebra
 
 Consumes text/plain
 
 Produces application/json
+
+### Path Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| {image-name} | Yes | The name to assign to the MrGeo image being created. Use alphanumeric, dash, underscore only. |
 
 ### Query Parameters
 
@@ -40,7 +46,7 @@ Produces application/json
 
 ### Description
 
-Use this endpoint to create a new MrGeo image by executing map algebra script. The request content should be set to the map algebra script to execute. The {image name} in the URL path should be replaced with the name of the output image (best to use alphanumeric, dash, underscore only). After this job completes successfully, you can refer to the output image in future map algebra scripts by including the name you assigned to it in square brackets. For example, if your URL looks like "http://localhost:8080/mrgeo/raster/My-Raster/mapalgebra", then after this map algebra completes successfully, you can refer to that output image in a future map algebra script by using "[My-Raster]".
+Use this endpoint to create a new MrGeo image by executing map algebra script. The request content should be set to the map algebra script to execute. After this job completes successfully, you can refer to the output image in future map algebra scripts by including the name you assigned to it in square brackets. For example, if your URL looks like "http://localhost:8080/mrgeo/raster/My-Raster/mapalgebra", then after this map algebra completes successfully, you can refer to that output image in a future map algebra script by using "[My-Raster]".
 
 This endpoint submits a job to the server to execute the map algebra and returns JSON containing information about that job. The caller can then use the job endpoints to monitor progress and determine when the job completes or fails. If a protectionLevel parameter is provided, that value will be assigned to the output image's protection level.
 
@@ -74,9 +80,15 @@ This endpoint submits a job to the server to execute the map algebra and returns
 
 The most important pieces of information in the returned JSON are the jobId and statusUrl which can be used to get the ongoing progress of the job itself. Refer to the job REST endpoints for more information. The other fields contain information that is returned from the job endpoints.
 
-## GET /raster/{image name}
+## GET /raster/{image-name}
 
 Produces image/*
+
+### Path Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| {image-name} | Yes | The name of the MrGeo image being requested. |
 
 ### Query Parameters
 
@@ -172,9 +184,15 @@ The response JSON looks like:
 
 Note that the response includes the nextURL property whose value is the URL for the next page of job results. If there are no more pages, the nextURL property will be null. The jobInfo property is an array of job detail objects. The format of each job detail object is described under the endpoint for requesting job details for a single job.
 
-## GET /job/{jobId}
+## GET /job/{job-id}
 
 Produces application/json
+
+### Path Parameters
+
+| Parameter Name | Required | Description |
+| -------------- | -------- | ----------- |
+| {job-id} | Yes | The integer job id for which status is being requested. |
 
 ### Query Parameters
 
@@ -182,7 +200,7 @@ None
 
 ### Description
 
-Returns JSON containing job status information for the {jobId} specified in the endpoint path. The jobId will be an integer value.
+Returns JSON containing job status information for the {job-id} specified in the endpoint path.
 
 ### Response Content
 

@@ -1,6 +1,26 @@
+The REST endpoints documented here are shown with their relative paths. In many cases, the MrGeo REST services will be deployed to a web server with the "/mrgeo" context, so the context URL for accessing REST endpoints would start with something like the following:
+
+```
+http://myserver:8080/mrgeo
+```
+
+In fact, if you run the simple web server included in MrGeo, the URL will be:
+
+```
+http://localhost:8080/mrgeo
+```
+
+In either case, append the relative endpoint for the request you wish to make (documented below) to the appropriate context URL above. Keep in mind that the port and context are specific to how MrGeo is deployed to your web server. If you are using the stand-alone web server from the MrGeo command line, you can control the port number on which it listens, and the default is 8080. To start the stand-alone web server, go to a command prompt and execute the following:
+
+```
+export MRGEO_HOME=<absolute path to MrGeo install directory>
+cd $MRGEO_HOME
+bin/mrgeo webserver
+```
+
 # Raster Endpoints
 
-## PUT /mrgeo/raster/{image name}/mapalgebra
+## PUT /raster/{image name}/mapalgebra
 
 Consumes text/plain
 
@@ -14,7 +34,9 @@ Produces application/json
 
 ### Description
 
-Use this endpoint to execute a map algebra script that produces an image. The request content should be set to the map algebra script to execute. This endpoint submits a job to the server and returns JSON containing information about that job. The caller can then use the job endpoints to monitor progress and determine when the job completes or fails. If a protectionLevel parameter is provided, that value will be assigned to the output image's protection level.
+Use this endpoint to execute a map algebra script that produces an image. The request content should be set to the map algebra script to execute. The {image name} in the URL path should be replaced with the name of the output image (best to use alphanumeric, dash, underscore only). After this job completes successfully, you can refer to the output image in future map algebra scripts by including the name you assigned to it in square brackets. For example, if your URL looks like "http://localhost:8080/mrgeo/raster/My-Raster/mapalgebra", then after this map algebra completes successfully, you can refer to that output image in a future map algebra script by using "[My-Raster]".
+
+This endpoint submits a job to the server to execute the map algebra and returns JSON containing information about that job. The caller can then use the job endpoints to monitor progress and determine when the job completes or fails. If a protectionLevel parameter is provided, that value will be assigned to the output image's protection level.
 
 ### Response JSON
 
@@ -31,7 +53,7 @@ Use this endpoint to execute a map algebra script that produces an image. The re
     "startTime":1431948964068,
     "duration":0,"state":"Pending"
   },
-  "name":"MapAlgebra job dcj_test",
+  "name":"MapAlgebra job My-Raster",
   "buildPyramid":
   {
     "percent":0.0,
@@ -46,7 +68,7 @@ Use this endpoint to execute a map algebra script that produces an image. The re
 
 The most important pieces of information in the returned JSON are the jobId and statusUrl which can be used to get the ongoing progress of the job itself. Refer to the job REST endpoints for more information. The other fields contain information that is returned from the job endpoints.
 
-## GET /mrgeo/raster/{image name}
+## GET /raster/{image name}
 
 Produces image/*
 
@@ -70,7 +92,7 @@ The HTTP response contains the requested MrGeo image in the specified format bas
 
 # Job Endpoints
 
-## GET /mrgeo/job
+## GET /job
 
 Produces application/json
 
@@ -105,7 +127,7 @@ The response JSON looks like:
         "duration": 16225,
         "state": "Complete"
       },
-      "name": "MapAlgebra job dcj_test",
+      "name": "MapAlgebra job My-Raster",
       "buildPyramid": {
         "taskFinished": true,
         "startTime": 1431965606506,
@@ -127,7 +149,7 @@ The response JSON looks like:
         "duration": 14251,
         "state": "Complete"
       },
-      "name": "MapAlgebra job dcj_test",
+      "name": "MapAlgebra job My-Raster",
       "buildPyramid": {
         "taskFinished": true,
         "startTime": 1431965628333,
@@ -141,6 +163,67 @@ The response JSON looks like:
   "prevURL": null
 }
 ```
+
+Note that the response includes the nextURL property whose value is the URL for the next page of job results. If there are no more pages, the nextURL property will be null. The jobInfo property is an array of job detail objects. The format of each job detail object is described under the endpoint for requesting job details for a single job.
+
+## GET /job/{jobId}
+
+Produces application/json
+
+### Query Parameters
+
+None
+
+### Description
+
+Returns JSON containing job status information for the {jobId} specified in the endpoint path. The jobId will be an integer value.
+
+### Response Content
+
+The response JSON looks like:
+
+```
+{
+  "name": "MapAlgebra job My-Raster",
+  "type": null,
+  "jobId": 1,
+  "statusUrl": "http://localhost:8080/mrgeo/job/1",
+  "jobState": {
+    "message": null,
+    "jobFinished": false,
+    "startTime": 1432030425082,
+    "percent": 40.634922,
+    "state": "Running",
+    "duration": 0
+  },
+  "buildPyramid": {
+    "message": null,
+    "startTime": null,
+    "taskFinished": false,
+    "percent": 0,
+    "state": null,
+    "duration": 0
+  }
+}
+```
+ * The "name" property is a human readable job name.
+ * The "type" property is currently not used
+ * The "jobId" is the id of the job
+ * The "statusURL" is the URL to use for getting the job's status. In this case, it is the same as the URL used for the request. This JSON output format is also used by the endpoint that lists all of the jobs, so it is more useful in that case.
+ * the "jobState" property is an object containing properties describing the state of the actual map algebra processing.
+   - the "message" property will show any error messages returned while executing the map algebra or null if there are no messages.
+   - the "jobFinished" property will be true or false. When true, you must also check the "state" field to determine if it was successful for failed.
+   - the "startTime" property contains the Unix time at which the map algebra began execution. This is the number of seconds since Jan 1, 1970.
+   - the "percent" property contains the completion percentage of the map algebra.
+   - the "state" property contains one of "Complete", "Failed", "Pending", "Running" or "Cancelled".
+   - the "duration" property contains the number of seconds that the map algebra has been executing so far or the total execution time in seconds if jobFinished is true.
+ * the "buildPyramid" property is an object containing properties describing the state of the build pyramid action. When map algebra is submitted for execution via the "/raster" endpoint, it consists of two actions - first, running the actual map algebra, and then building a pyramid for the resulting image so that it can accessed and visualized at different zoom levels. The full job is not done until both the map algebra and build pyramid are finished.
+   - the "message" property will show any error messages returned while executing the build pyramid or null if there are no messages.
+   - the "taskFinished" property will be true or false. When true, you must also check the "state" field to determine if it was successful for failed.
+   - the "startTime" property contains the Unix time at which the build pyramid began execution. This is the number of seconds since Jan 1, 1970.
+   - the "percent" property contains the completion percentage of the build pyramid.
+   - the "state" property contains one of "Complete", "Failed", "Pending", "Running" or "Cancelled".
+   - the "duration" property contains the number of seconds that the build pyramid has been executing so far or the total execution time in seconds if taskFinished is true.
 
 # WMS
 

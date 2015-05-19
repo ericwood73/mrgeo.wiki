@@ -86,7 +86,7 @@ Produces image/*
 | bbox | no | Provide the bounding box in the requested SRS using comma-separated values minX,minY,maxX,maxY. Default value is the entire world. |
 | width | no | The width of the image to return in pixels. Default is 600. |
 | height | no | The height of the image to return in pixels. Default is 400 |
-| color-scale-name | no | The name of the color scale to apply to the image. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-gree-log", "rainbowish", "rainbow-transparent", and "rainbow". This parameter is not used when the output format is tif or geotif. |
+| color-scale-name | no | The name of the color scale to apply to the image. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-green-log", "rainbowish", "rainbow-transparent", and "rainbow". This parameter is not used when the output format is tif or geotif. |
 | min | no | The minimum value of the color scale range. Defaults to 0.0. Applies when the specified color scale uses Min/Max scaling. |
 | max | no | The maximum value of the color scale range. Defaults to 10.0. Applies when the specified color scale uses Min/Max scaling. |
 | srs | no | The SRS to use for the output image. The image will be resampled when the SRS parameter is used if the SRS is not EPSG:4326. By default it is EPSG:4326. |
@@ -347,7 +347,7 @@ Produces image/*
 
 | Parameter Name | Required | Description |
 | -------------- | -------- | ----------- |
-| color-scale-name | no | The name of the color scale to apply to the output image. This is not used if the format is tiff or geotiff or if the MrGeo image has either 3 bands or 4 bands. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-gree-log", "rainbowish", "rainbow-transparent", and "rainbow". |
+| color-scale-name | no | The name of the color scale to apply to the output image. This is not used if the format is tiff or geotiff or if the MrGeo image has either 3 bands or 4 bands. This can be set to any of the XML file names stored in /mrgeo/color-scales in HDFS without the .xml extension. The default color scales available after installing MrGeo are "AspectColorScale", "brewer-green-log", "rainbowish", "rainbow-transparent", and "rainbow". |
 | min | no | The minimum value to use for the MinMax range of the color scale. |
 | max | no | The maximum value to use for the MinMax range of the color scale. |
 | maskMax | no | The maximum pixel value from the mask image for which to allow source pixel data to be copied. |

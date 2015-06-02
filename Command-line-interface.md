@@ -61,3 +61,30 @@ usage: MapAlgebra
  -v,--verbose                  Verbose logging
 ```
 so that you can determine the arguments accepted by that command. More information is available for each of these commands on separate help pages on this wiki.
+
+# Exporting an Image
+
+The MrGeo command line includes an option for exporting an image to a tif. The output image will contain the raw values of the image. If you're interested in seeing an RGB image, use the MrGeo WMS or TMS services documented at [[Web Services|Web-Services-REST-API]]. Tools like QGIS which can make WMS requests can be used to view imagery from MrGeo.
+
+The export command-line however allows you a number of options. If your image is large, your computer may not have enough memory to generate a single output image at the highest resolution level. You have a few options to deal with that:
+
+ 1. Increase the amount of memory the process can use.
+
+    In the command shell where you run the MrGeo export, define an environment variable like:
+    ```
+    export HADOOP_CLIENT_OPTS=-Xmx12g
+    ```
+
+    That is an argument that sets the maximum amount of memory that will be used by the Java process that performs the export. In this case, it is set to 12 GB, so change that argument to suit the amount of memory available on your system and the amount of memory needed to generate the image.
+
+ 1. Do not use the -s option to mosaic to a single tif.
+
+    Depending on the size of your image, the output could be quite large, so it may not be possible to mosaic the output at the highest resolution. If you leave out the -s argument, export will create the output as a directory with a single tif file for each of the tiles of the image.
+
+ 1. Provide a -z option
+
+    This tells export which zoom level of the image to use. Using lower resolution zoom levels makes the output image smaller in size. In order for this to work, a pyramid must have been built for the image, which is usually the case.
+
+ 1. Provide a narrower bounds
+
+    Use the -b option along with a bounds argument "minX,minY,maxX,maxY" in latitude/longitude to reduce the bounding box of the image to export.

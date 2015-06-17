@@ -1,1 +1,20 @@
-Under construction
+# Install Dependencies
+
+1. In order to run MrGeo, you must first install GDAL version 1.9.2 or later on all nodes in your Hadoop cluster. The same version must be installed on each node.
+
+1. Make sure that when you build MrGeo, you specify the GDAL version that you are installing on your cluster (using -Dgdal.version=<my GDAL version>).
+
+
+# Install MrGeo
+
+1. Copy the mrgeo tarball on the master node of your cluster. After building MrGeo, you will find this file in the distribution/distribution-tgz/target subdirectory.
+
+1. Create a directory where you wish to install MrGeo and change to that directory.
+
+1. Untar the tarball into that directory.
+
+1. Define the MRGEO_HOME environment variable to point to that directory.
+
+1. Optionally place the MrGeo home directory in your system PATH.
+
+1. Now you are ready to run the MrGeo command-line as described [[here|Command-line-interface]]

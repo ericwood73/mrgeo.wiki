@@ -18,6 +18,32 @@ When using a MrsPyramid image as an input, the image name should be surrounded i
 ```
 which produces an image in which each pixels is one larger than the corresponding pixel from the "myimage" input image.
 
+### GeoWave Specific Input Options
+
+GeoWave can be used as an input source for vector data, and the MrGeo data provider for GeoWave includes some specialized capability only for the GeoWave data sources. Within map algebra, when defining an input source, special syntax for GeoWave sources allows query information to be included, reducing the amount of data processed using GeoWave indices.
+
+The syntax is as follows:
+```
+[geowave:myinput;spatial="<WKT>";startTime=<ISO date/time>;endTime=<ISO date/time>;cql="<CQL query>"]
+```
+Note that none of the fields are required, and if none are provided, all data from the specified input source ("myinput" in this case) will be processed. Notes follow on the individual fields.
+
+1. spatial
+
+   Allows the user to define a well-known text (WKT) region that limits data processing to only features within that region. This should only be used for GeoWave sources that have spatial or spatial-temporal indices defined. If the WKT value contains either semi-colons or embedded double-quotes, the value itself should be double-quoted. In that case, embedded double quotes should be "escaped" with a preceeding backslash (i.e. "My value \"here\"").
+
+1. startTime
+
+   Defines the starting time for a time range of data. This date/time must be in ISO 8601 format such as 2015-08-24T13:59:59-05:00. The time portion is optional. When specifying a startTime, an endTime is required, and based on how the GeoWave index was set up, specifying a time range that is too wide can result in an OutOfMemory exception from GeoWave.
+
+1. endTime
+
+   Defines the ending time for a time range of data. It is the same format as startTime, and when endTime is specified, startTime also must be specified.
+
+1. cql
+
+   Allows a CQL query to be included to filter the data processed beyond the spatial, startTime and endTime query limits. This does not reduce the amount of data that is physically read from the GeoWave source, but it allows data to be ignored as it is read. CQL filtering can be performed on any of the attributes defined for the data source. Follow the CQL/ECQL syntax supported by the Geotools open source project.
+
 ## Variables
 You can use variable assignment to retain intermediate results and subsequently pass those results into subsequent operations. For example:
 ```

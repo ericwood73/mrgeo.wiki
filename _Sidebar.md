@@ -20,4 +20,4 @@
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]
 - Design Proposals
-  * Sparkifying MapAlgebra
+  * [[Sparkifying MapAlgebra]]

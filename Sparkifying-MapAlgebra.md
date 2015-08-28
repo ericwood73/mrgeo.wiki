@@ -41,7 +41,7 @@ Convert another MapOp (RawConMapOp?) | 3d
 Test the operation of a chain of new MapOps (more complicated MapAlgebra) | 2d
 Create a shim to allow old MapOps to interact with the new | 3d
 Test operation of old and new MapOps | 3d
-Total estimate | 31d |
+_Total estimate_ | *31d* |
 
 After verifying operations, we can then estimate and begin conversion of all the old style MapOps to the new.
 

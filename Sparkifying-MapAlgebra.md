@@ -13,7 +13,7 @@ In the original, Hadoop-based opchain driver, the deserialization was done in th
 
 # Solution
 
-Since the platform is moving away from Hadoop map/reduce toward Spark, it makes sense to tailor the MapOps towards Spark.  In this regard, we should refactor all the MapOps to take in and spit out Spark RDDs (__R__esilient __D__istributed __D__ataset).
+Since the platform is moving away from Hadoop map/reduce toward Spark, it makes sense to tailor the MapOps towards Spark.  In this regard, we should refactor all the MapOps to take in and spit out Spark RDDs (**R**esilient **D**istributed **D**ataset).
 
 Following the tile pattern we use for Rasters, we'll create a base TiledRDD, then a RasterRDD from that.  This will be the basic type passed around as inputs and outputs for each MapOp.  
 
@@ -27,5 +27,12 @@ Another benefit is actual sharing of input data.  Right now, if an optree shares
 
 # Timeline
 
+The basic approach will be to copy the existing functionality to "old" methods. Create a new MapOp using RDDs.  Convert RasterMath to use the new MapOp.  Change the MapAlgebraExecutioner and old MapOp to use RDDs.  Once that works, convert the other operations to the new MapOp.
+
+task | time
+---- | ----
+Move existing MapOp class to be "MapOpOld", and make sure existing functionality still works. | 1d
+Design and implement RasterRDD. | 3d
+Create a new MapOp, taking 
 
 

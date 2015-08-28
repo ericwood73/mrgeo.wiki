@@ -29,10 +29,22 @@ Another benefit is actual sharing of input data.  Right now, if an optree shares
 
 The basic approach will be to copy the existing functionality to "old" methods. Create a new MapOp using RDDs.  Convert RasterMath to use the new MapOp.  Change the MapAlgebraExecutioner and old MapOp to use RDDs.  Once that works, convert the other operations to the new MapOp.
 
-task | time
+Task | Time
 ---- | ----
 Move existing MapOp class to be "MapOpOld", and make sure existing functionality still works. | 1d
 Design and implement RasterRDD. | 3d
-Create a new MapOp, taking 
+Create the new MapOp | 6d
+Convert RawBinaryMapOp to the new MapOp | 2d 
+Make changes to MapAlgebraExecutioner to support the MapOp | 3d
+Test the operation, including at at scale, and make changes as needed | 5d
+Convert another MapOp (RawConMapOp?) | 3d
+Test the operation of a chain of new MapOps (more complicated MapAlgebra) | 2d
+Create a shim to allow old MapOps to interact with the new | 3d
+Test operation of old and new MapOps | 3d
+Total estimate | 31d |
+
+After verifying operations, we can then estimate and begin conversion of all the old style MapOps to the new.
+
+
 
 

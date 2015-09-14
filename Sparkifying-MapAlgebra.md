@@ -31,10 +31,10 @@ The basic approach will be to copy the existing functionality to "old" methods. 
 
 Task | Time
 ---- | ----
-Move existing MapOp class to be "MapOpOld", and make sure existing functionality still works. | 1d
-Design and implement RasterRDD. | 3d
-Create the new MapOp | 6d
-Convert RawBinaryMapOp to the new MapOp | 2d 
+~~Move existing MapOp class to be "MapOpOld", and make sure existing functionality still works.~~ | 1d
+~~Design and implement RasterRDD.~~ | 3d
+~~Create the new MapOp~~ | 6d
+~~Convert RawBinaryMapOp to the new MapOp~~ | 2d 
 Make changes to MapAlgebraExecutioner to support the MapOp | 3d
 Test the operation, including at at scale, and make changes as needed | 5d
 Convert another MapOp (RawConMapOp?) | 3d

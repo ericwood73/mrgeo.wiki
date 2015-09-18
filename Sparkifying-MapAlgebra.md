@@ -90,7 +90,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [ ] Crop (crop)
 - [ ] Fill (fill)
 - [ ] Kernel (kernel)
-- [ ] Mosaic (mosaic)
+- [x] Mosaic (mosaic)
 
 ###RasterizeVector
 - [ ] RasterizeVector (rasterizeVector)

@@ -35,7 +35,7 @@ Task | Time
 ~~Design and implement RasterRDD.~~ | 3d
 ~~Create the new MapOp~~ | 6d
 ~~Convert RawBinaryMapOp to the new MapOp~~ | 2d 
-Make changes to MapAlgebraExecutioner to support the MapOp | 3d
+~~Make changes to MapAlgebraExecutioner to support the MapOp~~ | 3d
 Test the operation, including at at scale, and make changes as needed | 5d
 ~~Convert another MapOp (RawConMapOp?)~~ | 3d
 ~~Test the operation of a chain of new MapOps (more complicated MapAlgebra)~~ | 2d

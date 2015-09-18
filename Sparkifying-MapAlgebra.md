@@ -25,6 +25,10 @@ For those operations we don't wish to move over to Spark, or ones we havn't yet 
 
 Another benefit is actual sharing of input data.  Right now, if an optree shares inputs, unique operators are created for each input leaf in the tree.  In the map step, the shared tile is then distributed to each operator.  Thus, the operations look like they are sharing data, but the tree really isn't.  By using RDDs, we will be actually sharing data, allowing more efficient memory usage as well as Spark optimizations and RDD caching.
 
+# Related Work
+
+There is additional work to support vector-based functionality in map algebra documented [here](../Vector-Data-and-Spark). The tasks associated with that work are included below so that progress can be seen in one place.
+
 # Timeline
 
 The basic approach will be to copy the existing functionality to "old" methods. Create a new MapOp using RDDs.  Convert RasterMath to use the new MapOp.  Change the MapAlgebraExecutioner and old MapOp to use RDDs.  Once that works, convert the other operations to the new MapOp.
@@ -41,7 +45,11 @@ Test the operation, including at at scale, and make changes as needed | 5d
 ~~Test the operation of a chain of new MapOps (more complicated MapAlgebra)~~ | 2d
 Create a shim to allow old MapOps to interact with the new | 3d
 Test operation of old and new MapOps | 3d
-_Total estimate_ | **31d** |
+Write Spark-based load/save methods for vector data | 1d
+Create vector data provider for inline CSV | 3d
+Create vector data provider for delimited text files | 5d
+Create vector data provider for shapefiles | 3d
+_Total estimate_ | **43d** |
 
 After verifying operations, we can then estimate and begin conversion of all the old style MapOps to the new.
 
@@ -100,4 +108,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [ ] Pig (pig)
 - [ ] Pig Script (pigScript)
 
-
+## Vector Data Providers
+- [ ] Inline CSV (for specifying vector data directly in map algebra)
+- [ ] Delimited text file
+- [ ] Shapefile

@@ -346,48 +346,40 @@ fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
 fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0, "EXACT")
 ```
 
-## gaussianblur Function
-Performs a blur by doing a weighted average over each pixel. The weighted average is determined by a gaussian kernel. The following rules also apply:
+## Kernel Function
+Performs a spatial kernel by doing a weighted average over each pixel. The weighted average is determined by the kernel method used. The following rules also apply:
 * Any input null value is ignored and not included in weighting.
 * Only the first channel of the raster is processed.
 * The curvature of the Earth is accounted for by the kernel.
 
 ### Syntax
 ```
-gaussianblur(image, sigma)
+kernel(type, image, parameters)
 ```
 ### Parameters
+* type
+
+    The kernel type to apply.
+    * gaussian - gaussian kernel
+    * laplacian - laplacian kernel
 * image
 
     MrGeo image to be blurred
-* sigma
+* parameters
 
-    The sigma to use for the gaussian kernel in meters
+    Parameters for the specific kernel type used
 
-### Examples:
-```
-gaussianblur([myimage], 250.0)
-```
+    * Gaussian & Laplacian
+      * sigma
 
-## LaplacianFilter Function
-Applies a Laplacian kernel around each pixel in an input image using the specified sigma.
-
-### Syntax
-```
-LaplacianFilter(image, sigma)
-```
-### Parameters
-* image
-
-    MrGeo image to be blurred
-* sigma
-
-    The sigma to use for the Laplacian kernel in meters
+    The sigma to use for the kernel in meters
 
 ### Examples:
 ```
-LaplacianFilter([myimage], 250.0)
+kernel("gaussian", [myimage], 125.0)
+kernel("laplacian", [myimage], 250.0)
 ```
+
 
 ## pgQuery Function
 Select data from Postgresql or PostGis database as a vector input for another Map Algebra operation that takes a vector input (like RasterizeVector).

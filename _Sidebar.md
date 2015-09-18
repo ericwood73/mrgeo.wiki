@@ -19,3 +19,6 @@
   * [[Overview|Data-provider-overview]]
   * HDFS (default)
   * [[Accumulo|Accumulo-as-Primary-Data-Provider]]
+- Design Proposals
+  * [[Sparkifying MapAlgebra]]
+    * [[Vector Data and Spark]]

@@ -91,6 +91,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [ ] Fill (fill)
 - [ ] Kernel (kernel)
 - [x] Mosaic (mosaic)
+- [ ] Save Raster (save)
 
 ###RasterizeVector
 - [ ] RasterizeVector (rasterizeVector)

@@ -37,14 +37,67 @@ Task | Time
 ~~Convert RawBinaryMapOp to the new MapOp~~ | 2d 
 Make changes to MapAlgebraExecutioner to support the MapOp | 3d
 Test the operation, including at at scale, and make changes as needed | 5d
-Convert another MapOp (RawConMapOp?) | 3d
-Test the operation of a chain of new MapOps (more complicated MapAlgebra) | 2d
+~~Convert another MapOp (RawConMapOp?)~~ | 3d
+~~Test the operation of a chain of new MapOps (more complicated MapAlgebra)~~ | 2d
 Create a shim to allow old MapOps to interact with the new | 3d
 Test operation of old and new MapOps | 3d
 _Total estimate_ | **31d** |
 
 After verifying operations, we can then estimate and begin conversion of all the old style MapOps to the new.
 
+##MapOp Conversion List
 
+###RasterMath
+- [x] Plus (+)
+- [x] Minus (-)
+- [x] Multiply (*)
+- [x] Divide (/)
+- [x] Equals (==, eq)
+- [x] Not Equals (!=, ^=, <>, ne)
+- [x] Greater Than (>, gt)
+- [x] Greater Than or Equals (>=, ge)
+- [x] Less Than (<, lt)
+- [x] Less Than or Equals (<=, le)
+- [x] And (&&, &, and)
+- [x] Or (||, |, or)
+- [x] Xor (exclusive or) (xor)
+- [x] To the Power (pow)
+- [x] Not (!)
+- [x] Unary minus (-)
+- [x] Absolute Value (abs)
+- [x] Sine (sin)
+- [x] Cosine (cos)
+- [x] Tangent (tan)
+- [x] isNodata (isNodata, isNull)
+- [x] Conditional (con)
+- [x] Logarithm (log)
+
+###Terrain
+- [x] Slope (slope)
+- [x] Aspect (aspect)
+
+###Image
+- [ ] BuildPyramid (buildpyramid)
+- [ ] Change Classification (changeClassification)
+- [ ] Crop (crop)
+- [ ] Fill (fill)
+- [ ] Kernel (kernel)
+- [ ] Mosaic (mosaic)
+
+###RasterizeVector
+- [ ] RasterizeVector (rasterizeVector)
+
+###Vector
+- [ ] Boundary (boundary)
+- [ ] Convex Hull (convexhull)
+- [ ] PostGreSQL Query (pgQuery)
+- [ ] Randomize Vector (randomizeVector)
+- [ ] Random Sample (randomSample)
+- [ ] Split Vector (splitVector)
+- [ ] Vector Buffer (vectorBuffer)
+
+###Pig
+- [ ] Pig (pig)
+- [ ] Pig Script (pigScript)
 
 

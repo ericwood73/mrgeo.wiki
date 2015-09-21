@@ -89,7 +89,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [ ] Change Classification (changeClassification)
 - [ ] Crop (crop)
 - [ ] Fill (fill)
-- [ ] Kernel (kernel)
+- [x] Kernel (kernel)
 - [x] Mosaic (mosaic)
 - [x] Save Raster (save)
 

@@ -87,7 +87,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 ###Image
 - [ ] BuildPyramid (buildpyramid)
 - [ ] Change Classification (changeClassification)
-- [ ] Crop (crop)
+- [x] Crop (crop)
 - [x] Fill (fill)
 - [x] Kernel (kernel)
 - [x] Mosaic (mosaic)

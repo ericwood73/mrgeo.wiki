@@ -88,7 +88,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [ ] BuildPyramid (buildpyramid)
 - [ ] Change Classification (changeClassification)
 - [ ] Crop (crop)
-- [ ] Fill (fill)
+- [x] Fill (fill)
 - [x] Kernel (kernel)
 - [x] Mosaic (mosaic)
 - [x] Save Raster (save)

@@ -85,7 +85,7 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [x] Aspect (aspect)
 
 ###Image
-- [ ] BuildPyramid (buildpyramid)
+- [x] BuildPyramid (buildpyramid)
 - [x] Change Classification (changeClassification)
 - [x] Crop (crop)
 - [x] Fill (fill)

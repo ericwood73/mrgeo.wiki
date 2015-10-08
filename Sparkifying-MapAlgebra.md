@@ -43,12 +43,12 @@ Task | Time
 Test the operation, including at at scale, and make changes as needed | 5d
 ~~Convert another MapOp (RawConMapOp?)~~ | 3d
 ~~Test the operation of a chain of new MapOps (more complicated MapAlgebra)~~ | 2d
-Create a shim to allow old MapOps to interact with the new | 3d
-Test operation of old and new MapOps | 3d
-Write Spark-based load/save methods for vector data | 1d
-Create vector data provider for inline CSV | 3d
-Create vector data provider for delimited text files | 5d
-Create vector data provider for shapefiles | 3d
+~~Create a shim to allow old MapOps to interact with the new~~ | 3d
+~~Test operation of old and new MapOps~~ | 3d
+~~Write Spark-based load/save methods for vector data~~ | 1d
+~~Create vector data provider for inline CSV~~ | 3d
+~~Create vector data provider for delimited text files~~ | 5d
+~~Create vector data provider for shapefiles~~ | 3d
 _Total estimate_ | **43d** |
 
 After verifying operations, we can then estimate and begin conversion of all the old style MapOps to the new.
@@ -94,22 +94,22 @@ After verifying operations, we can then estimate and begin conversion of all the
 - [x] Save Raster (save)
 
 ###RasterizeVector
-- [ ] RasterizeVector (rasterizeVector)
+- [x] RasterizeVector (rasterizeVector)
 
 ###Vector
-- [ ] Boundary (boundary)
-- [ ] Convex Hull (convexhull)
-- [ ] PostGreSQL Query (pgQuery)
-- [ ] Randomize Vector (randomizeVector)
-- [ ] Random Sample (randomSample)
-- [ ] Split Vector (splitVector)
-- [ ] Vector Buffer (vectorBuffer)
+- [x] Boundary (boundary) - DELETED
+- [x] Convex Hull (convexhull) - DELETED
+- [x] PostGreSQL Query (pgQuery) - DELETED
+- [x] Randomize Vector (randomizeVector) - DELETED
+- [x] Random Sample (randomSample) - DELETED
+- [x] Split Vector (splitVector) - DELETED
+- [x] Vector Buffer (vectorBuffer) - DELETED
 
 ###Pig
-- [ ] Pig (pig)
-- [ ] Pig Script (pigScript)
+- [x] Pig (pig) - DELETED
+- [x] Pig Script (pigScript) - DELETED
 
 ## Vector Data Providers
-- [ ] Inline CSV (for specifying vector data directly in map algebra)
-- [ ] Delimited text file
-- [ ] Shapefile
+- [x] Inline CSV (for specifying vector data directly in map algebra)
+- [x] Delimited text file
+- [x] Shapefile

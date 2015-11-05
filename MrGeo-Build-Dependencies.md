@@ -68,24 +68,3 @@ See [#18](../issues/18)
 When building MrGeo with GeoWave data provider support included, you need to make sure the GeoWave artifacts and dependencies are available. As of this writing, GeoWave is not available in maven central, however it is expected to become available in maven central in the future.
 
 If it is not in maven central when you build, then you will have to build and deploy GeoWave from source. Follow the build instructions at https://ngageoint.github.io/geowave/documentation.html#building-2 and install it into your local maven repository.
-
-### Cost Distance
-
-1. If you are building MrGeo with cost distance capability, it relies on Apache Giraph. This functionality does not work with Apache Hadoop 2.2+ or CDH5+, so there is no need to build and install Giraph in that case. However, if you are using an earlier version of Hadoop, do the following:
-
-  1. Download Apache Giraph version 1.0.0 source code from apache mirror (see http://www.apache.org/dyn/closer.cgi/giraph/ for available mirrors)
-
-  1. cd to the Giraph source directory and build it:
-
-    ```
-    mvn -Phadoop_cdh4.1.2 -fae -DskipTests clean install
-    ```
-
-  1. And then install Giraph to your local repo:
-    Note that the result of the Giraph build is that it installs giraph-core-1.0.0.jar to your local .m2 repository in the org/apache/giraph/giraph-core/1.0.0 directory. In order for the MrGeo build to work, it expects to find the JAR file with its classifier. The following command re-installs this same JAR file to your local repo with the classifier name. The same needs to be done with the Giraph core tests JAR.
-
-    ```
-    mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2 -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0.jar install:install-file
-
-    mvn -Phadoop_cdh4.1.2 -fae -DskipTests -DgroupId=org.apache.giraph -DartifactId=giraph-core -Dpackaging=jar -Dversion=1.0.0 -Dclassifier=for-hadoop-2.0.0-cdh4.1.2-tests -Dfile=<PATH-TO-LOCAL-REPO>\org\apache\giraph\giraph-core\1.0.0\giraph-core-1.0.0-tests.jar install:install-file
-    ```

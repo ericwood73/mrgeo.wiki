@@ -1,3 +1,6 @@
+# *** Completed! ***
+
+
 # Handling Vector Data in Spark
 
 ## Overview

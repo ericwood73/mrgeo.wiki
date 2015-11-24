@@ -2,7 +2,7 @@
 
 # Proposal
 
-Currently, the entire mapalgebra chain is backed by JAI (Java Advanced Imaging) rasters.  With the moved to Spark-based distributed processing, along with the deprecation of JAI by Oracle, the entire processing chain should be refactored.
+Currently, the entire mapalgebra chain is backed by JAI (Java Advanced Imaging) rasters.  With the move to Spark-based distributed processing, along with the deprecation of JAI by Oracle, the entire processing chain should be refactored.
 
 # Background
 

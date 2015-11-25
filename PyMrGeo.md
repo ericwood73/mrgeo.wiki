@@ -44,7 +44,8 @@ Thus, to use MrGeo in python is quite simple:
 # Create an instance of MrGeo
 mrgeo = MrGeo()
 
-# Any initialization, in this case, set it up to use debug mode, a single thread implementation
+# Any initialization, in this case, set it up to use debug mode, 
+# a single thread implementation
 mrgeo.useDebug()
 
 # Start MrGeo

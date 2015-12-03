@@ -44,8 +44,7 @@ Thus, to use MrGeo in python is quite simple:
 # Create an instance of MrGeo
 mrgeo = MrGeo()
 
-# Any initialization, in this case, set it up to use debug mode, 
-# a single thread implementation
+# Any initialization, in this case, set it up to use debug mode, a single thread implementation
 mrgeo.useDebug()
 
 # Start MrGeo
@@ -76,3 +75,17 @@ That's it!  The prototype worked on these four MapOps (load, slope, aspect, save
 NOTE:  The Prototype did not test everything we'll need to do, just enough to prove the approach is feasible.
 
 # Timeline
+
+The basic approach will be to design the missing pieces from the prototype then implement them.  Finally test at scale.
+
+Task | Time
+---- | ----
+Design method to define overloaded MapOp methos in Python, e.g. slope(), slope("rad") | 1d
+Design, prototype, and simple test operator overloading ("+", "-", "*", etc.) | 3d
+Implement MapOp registration changes in core MrGeo | 7d
+Clean up load_resource in Python | 2d
+Implement a build load_resource**s** to load a number of files into an array | 2d
+Create an export mapop to export MrGeo rasters from mapalgebra | 2d
+Implement VectorMapOp in Python | 4d
+Scale testing | 5d
+

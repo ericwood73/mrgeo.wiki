@@ -381,26 +381,24 @@ kernel("laplacian", [myimage], 250.0)
 ```
 
 
-## pgQuery Function
-Select data from Postgresql or PostGis database as a vector input for another Map Algebra operation that takes a vector input (like RasterizeVector).
+## Mosaic Function
+Mosaics multiple images together into a single output image. The order of the inputs is important because each pixel of the output gets its value from the first input that has a non-nodata value for that pixel. If the bounds of the inputs differ, the resulting image will be across the minimum bounding rectangle of all the inputs.
 
 ### Syntax
 ```
-pgQuery(vectorSource, username, password, dbconnection)
+mosaic(input1, input2, [input3, ...])
 ```
 ### Parameters
-
-* vectorSource - This is a path in HDFS to a .sql file.
-* username - The database user name.
-* password - The database passoword.
-* dbconnection - The database connection string as required by Java Database Connectivity (JDBC)
+* inputs - each of the rasters to mosaic together
 
 ### Examples:
 ```
-pgQuery([my.sql], "myUser", "myPassword", "jdbc:postgresql://localhost:5432/mydb")
+mosaic([myimage1], [myimage2])
+mosaic([myimage1], [myimage2], [myimage3], [myimage4])
 ```
 
-## RasterizeVector Function
+
+## RasterizeVector and RasterizePoints Functions
 Converts the specified vector input into a raster output. The value assigned to output pixels is determined by the aggregation type specified as follows:
 
 * MASK - Paints a 0 to all pixels that intersect geometries. All other pixels receive the nodata value.
@@ -411,6 +409,8 @@ Converts the specified vector input into a raster output. The value assigned to 
 * AVERAGE - Use the average value of the specified attribute across all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.
 
 The bounds parameters determine the geographic size of the output image. The bounds parameters are optional, and if not provided, this function will do an initial scan of all features in the input to determine the minimum bounding rectangle. Given the time that requires, if you know the bounds, it would be faster to provide it in in the call.
+
+RasterizePoints is a performance optimized version of RasterizeVector when the input vector data contains only point data.
 
 ### Syntax
 ```
@@ -441,6 +441,8 @@ RasterizeVector([/mrgeo/vectors/myFeatures.shp], "MASK", "15z")
 
 # The SUM aggregation type requires an attribute name
 RasterizeVector([/mrgeo/vectors/myFeatures.shp], "SUM", "15z", "field1", -92.0, 38.0, -89.0, 41.0)
+OR
+RasterizePoints([/mrgeo/vectors/myPoints.shp], "SUM", "15z", "field1", -92.0, 38.0, -89.0, 41.0)
 ```
 
 ## save Function
@@ -462,7 +464,7 @@ In the following script, the output of the map algebra script itself is a raster
 ```
 s = slope([myElevation]);
 save(s, "myElevationSlope", "true");
-result = con(slope > 0, 1, 0);
+result = con(s > 0, 1, 0);
 ```
 
 ## slope Function
@@ -498,13 +500,13 @@ LeastCostPath calculates the path from source points to destination points on a 
  * The cost raster has exactly one source pixel.
  * The destination points list contains exactly one destination location.
 
-The output is vector data written in tab-separated value (TSV) format to HDFS. The file contains a single feature will a LINESTRING geometry column and the following attributes:
+The output is a vector RDD that can be used as input to any map algebra function that takes a vector input source. It contains a single featurewith a LINESTRING geometry column and the following attributes:
 
- * path cost
- * path distance
- * path min speed
- * path max speed
- * path average speed
+ * VALUE - the path cost
+ * DISTANCE - the path distance in meters (the sum of the distances between the points in the linestring)
+ * MINSPEED - the minimum speed along the path
+ * MAXSPEED - the maximum speed along the path
+ * AVGSPEED - the average speed along the path (i.e. DISTANCE / VALUE)
 
 ### Syntax
 ```

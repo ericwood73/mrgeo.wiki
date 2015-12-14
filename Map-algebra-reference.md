@@ -5,7 +5,7 @@ __Quick Links__
 * [Raster Comparison Operations](#raster-comparison-operations)
 * [Logical Raster Operations](#logical-raster-operations)
 * [Raster Functions](#raster-functions)
-* [Other Function](#other-functions)
+* [Other Functions](#other-functions)
 
 # Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.

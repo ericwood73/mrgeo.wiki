@@ -402,7 +402,7 @@ mosaic([myimage1], [myimage2], [myimage3], [myimage4])
 Converts the specified vector input into a raster output. The value assigned to output pixels is determined by the aggregation type specified as follows:
 
 * MASK - Paints a 0 to all pixels that intersect geometries. All other pixels receive the nodata value.
-* SUM - Sum the value of the specified attribute across all the intersecting geometries. All other pixels receive the nodata value.
+* SUM - If the optional attributed is specified, sum the value of the specified attribute across all the intersecting geometries. If no attribute is provided, then count the number of overlapping geometries. Pixels that do not overlap any geometries are set to the nodata value.
 * LAST - Use the value from the specified attribute of the last intersecting geometry. All other pixels receive the nodata value. The ordering of the geometries is not defined and may change from one tile to the next.
 * MIN - Use the minimum value of the specified attribute from all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.
 * MAX - Use the maximum value of the specified attribute from all intersecting geometries. All pixels that do not intersect a geometry are set to the nodata value.

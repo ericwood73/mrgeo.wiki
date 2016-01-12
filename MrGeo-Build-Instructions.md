@@ -16,14 +16,9 @@ module:
   mapalgebra   - mrgeo-core/mrgeo-vector/mrgeo-mapalgebra
   cmd          - mrgeo-core/mrgeo-vector/mrgeo-cmd
   dataprovider - mrgeo-core/mrgeo-dataprovider
-  pig          - mrgeo-core/mrgeo-vector/mrgeo-pig
-  services     - mrgeo-core/mrgeo-vector/mrgeo-pig/mrgeo-legion/mrgeo-services
+  services     - mrgeo-core/mrgeo-vector/mrgeo-legion/mrgeo-services
 build type:
   apache    - apache hadoop
-  apache204 - Apache hadoop, version 0.20.204.0
-  apache103 - Apache hadoop, version 1.0.3
-  apache104 - Apache hadoop, version 1.0.4
-  apache112 - Apache hadoop, version 1.1.2
   apache220 - Apache hadoop, version 2.2.0
   apache230 - Apache hadoop, version 2.3.0
   apache240 - Apache hadoop, version 2.4.0
@@ -32,22 +27,21 @@ build type:
   apache251 - Apache hadoop, version 2.5.1
   apache252 - Apache hadoop, version 2.5.2
   apache260 - Apache hadoop, version 2.6.0
-  cdh3u1    - Cloudera hadoop 3 update 1
-  cdh3u4    - Cloudera hadoop 3 update 4
-  cdh3u5    - Cloudera hadoop 3 update 5
-  cdh3u6    - Cloudera hadoop 3 update 6
-  cdh450    - Cloudera hadoop 4.5.0
-  cdh460    - Cloudera hadoop 4.6.0
-  cdh470    - Cloudera hadoop 4.7.0
-  cdh510    - Cloudera hadoop 5.1.0
-  cdh513    - Cloudera hadoop 5.1.3
-  cdh520    - Cloudera hadoop 5.2.0
-  cdh521    - Cloudera hadoop 5.2.1
   cdh530    - Cloudera hadoop 5.3.0
   cdh531    - Cloudera hadoop 5.3.1
   cdh532    - Cloudera hadoop 5.3.2
   cdh533    - Cloudera hadoop 5.3.3
   cdh540    - Cloudera hadoop 5.4.0
+  cdh541    - Cloudera hadoop 5.4.1
+  cdh542    - Cloudera hadoop 5.4.2
+  cdh543    - Cloudera hadoop 5.4.3
+  cdh544    - Cloudera hadoop 5.4.4
+  cdh545    - Cloudera hadoop 5.4.5
+  cdh547    - Cloudera hadoop 5.4.7
+  cdh548    - Cloudera hadoop 5.4.8
+  cdh550    - Cloudera hadoop 5.5.0
+  cdh551    - Cloudera hadoop 5.5.1
+  emr       - Amazon EMR hadoop 2.4.0 for AMI 3.7.0
   mapr      - mapr hadoop
 phase:
   build     - build a deployable version
@@ -58,17 +52,20 @@ phase:
   version   - change the version within all poms
   eclipse   - build eclipse files for the project
 args:
-  -c  --conf <path>         - location of hadoop conf files (/usr/local/hadoop/conf)
-  -f  --failfast            - fail fast tests (immediately stop on test failure)
-  -j  --javadocs            - include javadocs of dependencies (if available)
+  -c  --conf <path>              - location of hadoop conf files (/usr/local/hadoop/conf)
+  -f  --failfast                 - fail fast tests (immediately stop on test failure)
+  -g  --geowave                  - build the GeoWave data provider
+  -gj --generate-javadocs        - generate javadoc jars
+  -gs --generate-sources         - generate source jars
+  -j  --javadocs                 - include javadocs of dependencies (if available)
   -jv  --javaversion <version>   - java version to use (1.7)
-  -p  --profile             - turn on leak detection profiling
-  -s  --source              - include source jars of dependencies (if available)
-  -v  --version <version>   - hadoop version to use (0.20.2)
-  -y  --yarn                - use hadoop YARN (for hadoop 2+, instead of mr1)
-  -sh --shade               - generate the shaded (jar with dependencies) jars
-  -g  --geowave             - build the GeoWave data provider
-
+  -l  --license                  - generate licenses (normall off)
+  -p  --profile                  - turn on leak detection profiling
+  -s  --source                   - include source jars of dependencies (if available)
+  -sh --shade                    - generate the shaded (jar with dependencies) jars
+  -v  --version <version>        - hadoop version to use (0.20.2)
+  -y  --yarn                     - use hadoop YARN (for hadoop 2+, instead of mr1)
+ 
   all other args will be passed to maven directly
 ```
 

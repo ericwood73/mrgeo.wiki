@@ -6,18 +6,6 @@ The following steps make these dependencies available to Maven when building MrG
 
 1. Add the following repositories to your maven build environment.  They can be added to the system-wide settings.xml or your local settings:
 
-    * OSGeo- used for geotools
-
-    ```
-      <repositories>
-        <repository>
-          <id>osgeo</id>
-          <name>Open Source Geospatial Foundation Repository</name>
-          <url>http://download.osgeo.org/webdav/geotools/</url>
-        </repository>
-      <repositories>
-    ```
-
    * Cloudera - if using Cloudera Hadoop
 
     ```
@@ -28,12 +16,6 @@ The following steps make these dependencies available to Maven when building MrG
       </repository>
     <repositories>
     ```
-
-1. Download geotiff-jai.jar from http://sourceforge.net/projects/geotiff-jai/ and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
-    ```
-     mvn install:install-file  -Dfile=<PATH-TO_GEOTIFF-JAI.JAR> -DgroupId=geotiff -DartifactId=geotiff-jai -Dversion=0.0 -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
-    ```
-
 
 1. Install GDAL version 1.9.2 or later on your system including the Java bindings. Locate the gdal.jar file after the installation is done and add it to your local maven repo:
     ```

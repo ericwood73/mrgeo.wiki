@@ -226,7 +226,6 @@ CostDistance calculates the cost starting from a source point to all other acces
 
  * Any null or negative value in the friction surface is considered impassible
  * The cost raster is assumed to be cost per meter not cost per pixel.
- * The curvature of the Earth is accounted for so that the cost in the East/West direction will be different (usually smaller) than the North/South direction.
 
 Cost Distance uses queen's movement (cost can be calculated to any of a pixel's eight neighbors). To calculate the cost of a destination pixel given a source pixel the following steps are applied:
 

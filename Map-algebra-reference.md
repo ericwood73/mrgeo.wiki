@@ -451,9 +451,11 @@ quantiles(inputImage, numQuantiles, [fraction])
 
 In the following script, the output of the map algebra script itself is a raster of 0's and 1's based on whether the slope at each pixel is 0 or greater than 0. In order to save the slope computation itself, include the "save" function call.
 ```
-s = slope([myElevation]);
-save(s, "myElevationSlope");
-result = con([myElevationSlope] > 0, 1, 0);
+# compute exact deciles for the input image
+quantiles([myInput], 10);
+# compute estimated deciles for the input image by sampling 30 percent of the pixel values of each input tile
+# without replacement
+quantiles([myInput], 10, 0.3);
 ```
 
 ## RasterizeVector and RasterizePoints Functions

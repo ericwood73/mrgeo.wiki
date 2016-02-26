@@ -526,6 +526,28 @@ slope(elevationInput, [units])
 slope([myElevation], "deg");
 ```
 
+## aspect Function
+Computes the aspect at each pixel using elevation input data. Takes a single band raster elevation input and calculates the aspect as compass direction where 0 degrees is true north, 90 degrees is east and so on. Aspect is calculated using Horn's formula as described [here](http://www.cs.bgu.ac.il/~icbv071/Readings/1981-Horn-Hill_Shading_and_the_Reflectance_Map.pdf).
+
+If units for the output pixel values are not specified, the default units are radians.
+
+### Syntax
+```
+aspect(elevationInput, [units])
+```
+### Parameters
+
+* elevationInput - The elevation data from which to compute slope
+* units (optional) - The units of the pixel values in the output
+  * "deg"
+  * "rad"
+  * "percent"
+
+### Examples:
+```
+aspect([myElevation], "deg");
+```
+
 ## statistics Function
 For a set of input images, this function computes statistics for each pixel across that set of input images. For example, given three input images, you can compute the average value for each pixel across all three of those images. This is very useful for time series analysis of imagery. The output is an image that encompasses the overall bounds of all of the input images, and each output pixel contains the computed statistic for that pixel across all the input images. For any given pixel, a nodata value for that pixel in any of the inputs is ignored for the computation. For example when computing the "count" statistic across three inputs, if a pixel has nodata in one of the inputs, then the output value for that pixel will be 2.
 

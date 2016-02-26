@@ -220,6 +220,54 @@ con([myimage] < 100.0, 0, 1)
 con([myimage] < 100.0, 0, [myimage] < 200.0, 1, 2)
 ```
 
+## convert Function
+Converts the data type of the input image. When up-converting from a smaller data type to a larger data type, the values are retained as-is (only the "truncate" conversion method is supported). Think of this as a type-cast operation where the actual value does not change. When down-converting to a smaller data type, there are a few conversion methods available:
+
+ * "truncate" - executes "max(min(sourceValue, maxDestValue), minDestValue)"
+ * "mod" - executes "sourceValue modulo maxDestValue"
+ * "fit" - determines on a scale of 0.0 - 1.0 where the source value resides in the range of min source value through max source value. It then projects that value into the destination min to max range.
+
+If the source value is nodata, then it translates that to the nodata value for the destination data type (shown in the table below).
+
+The following tables shows the min and max allowable values and nodata value for each data type:
+
+| Data Type | min | max | nodata |
+| --------- | --- | --- | ------ |
+| "byte" | 0 | 254 | 255 |
+| "short" | -32767 | 32767 | -32768 |
+| "int" | -2147483647 | 2147483647 | -2147483648 |
+| "float32" | -3.4028235E38 | 3.4028235E38 | NaN |
+| "float64" | -1.7976931348623157E308 | 1.7976931348623157E308 | NaN |
+
+### Syntax
+```
+convert(input, toType, conversionMethod)
+```
+### Parameters
+
+* input - The source image to be converted to a different data type
+* toType - one of:
+  * "byte"
+  * "short"
+  * "int"
+  * "float32"
+  * "float64"
+* conversionMethod - one of:
+  * "truncate" (default value when this parameter is omitted)
+  * "mod"
+  * "fit"
+
+### Examples:
+
+```
+# convert a float32 image to an int image using modulo on the source values
+s = convert([myFloatImage], "int", "mod");
+
+# convert a short image to a float image - defaults to "truncate" which in this case retains
+# all of the source value
+s = convert([myShortImage], "float32")
+```
+
 ## CostDistance Function
 
 CostDistance calculates the cost starting from a source point to all other accessible pixels given the friction surface and a maxCost parameter. The following rules apply:
@@ -267,12 +315,13 @@ friction = [/mrgeo/images/myfriction];
 result = CostDistance(srcPoint, friction, 30000);
 ```
 
-## Crop Function
-Crops the size of the input raster. The caller can choose for the crop to be either exact or fast. An exact crop will fill the tiles at the edges of the cropped area with nodata values in any pixels within those tiles that are outside the specified crop boundaries. A fast crop will not assign nodata values to the pixels outside of the crop boundaries. If the crop bounds are larger than the actual image bounds, the resulting image will be expanded with tiles containing nodata values. Note that the "fill" raster function is more suitable to use in cases where you're not actually cropping the input image on any side, but instead expanding the image.
+## Crop Functions
+Crops the size of the input raster either to tile bounds or to exact bounds. An exact crop will fill the tiles at the edges of the cropped area with nodata values for any pixels within those tiles that are outside the specified crop boundaries. A regular crop will not assign nodata values to the pixels outside of the crop boundaries. If the crop bounds are larger than the actual image bounds, the resulting image will be expanded with tiles containing nodata values. Note that the "fill" raster function is more suitable to use in cases where you're not actually cropping the input image on any side, but instead expanding the image.
 
 ### Syntax
 ```
-crop(image, minX, minY, maxX, maxY, [cropType])
+crop(image, minX, minY, maxX, maxY)
+cropexact(image, minX, minY, maxX, maxY)
 ```
 ### Parameters
 * image
@@ -290,9 +339,6 @@ crop(image, minX, minY, maxX, maxY, [cropType])
 * maxY
 
     The maximum latitude in degrees (top edge of the crop area)
-* cropType
-
-    This is an optional parameter. Choices are "FAST" or "EXACT". If unspecified, the default value is "FAST".
 
 ### Examples:
 ```
@@ -300,15 +346,14 @@ crop([myimage], -93.3, 25.0, -91.0, 26.5)
 ```
 
 ## Fill Function
-Performs a "fill" operation on an input image, producing a result that matches the input (or adjusts the bounds to the bounds passed in) and fills in missing tiles with the fill value and existing nodata pixels replaced with the fill value.
+The fill function will replace nodata pixel values with the specified fill value and generate new tiles containing the fill value for any tiles that were missing from the input image.
 
-When the optional bounds are passed in, this operation will expand or shrink the image accordingly.
-
-When the fillType is "EXACT", new tiles around the four edges of the bounds will contain nodata values for pixels in those tiles that are outside the actual bounds. In "FAST" mode, those tiles will either retain their original pixel values (if the tile exists in the input image) or the fillValue if the tile is newly created.
+When the fillbounds variant of the function is called, this operation will expand or shrink the output image accordingly.
 
 ### Syntax
 ```
-fill(image, fillValue, [minX, minY, maxX, maxY], [fillType])
+fill(image, fillValue)
+fillbounds(image, fillValue, [minX, minY, maxX, maxY])
 ```
 ### Parameters
 * image
@@ -329,9 +374,6 @@ fill(image, fillValue, [minX, minY, maxX, maxY], [fillType])
 * maxY (optional)
 
     The maximum latitude in degrees (top edge of the bounds)
-* fillType (optional)
-
-    Choices are "FAST" or "EXACT". If unspecified, the default value is "FAST".
 
 ### Examples:
 ```
@@ -339,17 +381,13 @@ fill(image, fillValue, [minX, minY, maxX, maxY], [fillType])
 fill([myimage], 0.0)
 
 # Change the bounds for the new image, and replace nodata values with 0.0. Use FAST fill type
-fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
-
-# Change the bounds for the new image, and replace nodata values with 0.0. Use EXACT fill type
-fill([myimage], 0.0, -91.0, 23.0, -88.0, 26.0, "EXACT")
+fillbounds([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
 ```
 
 ## Kernel Function
 Performs a spatial kernel by doing a weighted average over each pixel. The weighted average is determined by the kernel method used. The following rules also apply:
 * Any input null value is ignored and not included in weighting.
 * Only the first channel of the raster is processed.
-* The curvature of the Earth is accounted for by the kernel.
 
 ### Syntax
 ```
@@ -445,32 +483,30 @@ RasterizePoints([/mrgeo/vectors/myPoints.shp], "SUM", "15z", "field1", -92.0, 38
 ```
 
 ## save Function
-Saves the result of a map algebra expression to an named output. When a map algebra script is executed, the output specified only contains the result of the last map algebra expression that was executed. As a result, all of the intermediate results produced during the script execution is lost once the script completes. The save command provides a way for those intermediate results to be persisted as well.
+Saves the result of a map algebra expression to an named output. If the output already exists, it will be overwritten. This is useful for saving intermediate results during the process of running a map algebra script.
 
 ### Syntax
 ```
-save(input, outputName, overwrite)
+save(input, outputName)
 ```
 ### Parameters
 
 * input - The data to be persisted (typically a previously assigned variable or an expression)
 * outputName - The name where the output is to be persisted. If that name is "myoutput" for example, then you could reference that in a map algebra script as "[myoutput]" if you need to use it later.
-* overwrite - Set to "true" or "false" depending on whether it should overwrite the outputName if it already exists
 
 ### Examples:
 
 In the following script, the output of the map algebra script itself is a raster of 0's and 1's based on whether the slope at each pixel is 0 or greater than 0. In order to save the slope computation itself, include the "save" function call.
 ```
 s = slope([myElevation]);
-save(s, "myElevationSlope", "true");
-result = con(s > 0, 1, 0);
+save(s, "myElevationSlope");
+result = con([myElevationSlope] > 0, 1, 0);
 ```
 
 ## slope Function
-Computes the slope at each pixel using elevation input data.
-Takes a single band raster elevation input and calculates the slope as rise over run and returns that as a single band 32bit float raster. Slope is calculated using Horn's formula as described [here](http://www.cs.bgu.ac.il/~icbv071/Readings/1981-Horn-Hill_Shading_and_the_Reflectance_Map.pdf).
+Computes the slope at each pixel using elevation input data. Takes a single band raster elevation input and calculates the slope as rise over run and returns that as a single band 32-bit float raster. Slope is calculated using Horn's formula as described [here](http://www.cs.bgu.ac.il/~icbv071/Readings/1981-Horn-Hill_Shading_and_the_Reflectance_Map.pdf).
 
-If units for the output pixel values are not specified, the default units are degrees.
+If units for the output pixel values are not specified, the default units are radians.
 
 ### Syntax
 ```
@@ -487,7 +523,34 @@ slope(elevationInput, [units])
 
 ### Examples:
 ```
-slope([myElevation], "rad");
+slope([myElevation], "deg");
+```
+
+## statistics Function
+For a set of input images, this function computes statistics for each pixel across that set of input images. For example, given three input images, you can compute the average value for each pixel across all three of those images. This is very useful for time series analysis of imagery. The output is an image that encompasses the overall bounds of all of the input images, and each output pixel contains the computed statistic for that pixel across all the input images. For any given pixel, a nodata value for that pixel in any of the inputs is ignored for the computation. For example when computing the "count" statistic across three inputs, if a pixel has nodata in one of the inputs, then the output value for that pixel will be 2.
+
+### Syntax
+```
+statistics(method, image1, image2 [, imageN ...])
+stats(method, image1, image2 [, imageN ...])
+```
+### Parameters
+
+* method - the name of the statistic to compute - one of:
+  * "count"
+  * "min"
+  * "max"
+  * "mean"
+  * "median"
+  * "mode"
+  * "stddev"
+  * "sum"
+* images - input images across which to compute pixel statistics
+
+### Examples:
+```
+stats("mean", [myImage1], [myImage2], [myImage3]);
+statistics("median", [myImage1], [myImage2], [myImage3], [myImage4]);
 ```
 
 # Other Functions

@@ -434,6 +434,27 @@ mosaic([myimage1], [myimage2])
 mosaic([myimage1], [myimage2], [myimage3], [myimage4])
 ```
 
+## quantiles Function
+Computes quantiles for an existing raster and produces a copy of that raster with the quantiles stored in its metadata. Because quantiles are compute-intensive, MrGeo does not compute them automatically for all images like it does other statistics. This map algebra function allows the user to control when quantiles are computed and for which images. To speed up the computation, the caller can optionally specify a value for the "fraction" parameter, resulting in random sampling the specified fraction of pixels from each tile to use in the computation. For example, specifying 0.5 results in using half of the available pixel values to compute the quantiles. Using a fraction < 1.0 results in estimated quantile values in favor of speeding up the operation.
+
+### Syntax
+```
+quantiles(inputImage, numQuantiles, [fraction])
+```
+### Parameters
+
+* inputImage - The image for qhich quantiles should be computed
+* numQuantiles - The number of quantiles to compute. Specifying 4 indicates to compute quartiles which will compute the 3 values that define the quartiles. Specifying 10 indicates to compute deciles which will compute the 9 values that define the deciles.
+* fraction - A value between 0.0 and 1.0 that determine the fraction of the pixels from each tile that are sampled without replacement for the quantile computation.
+
+### Examples:
+
+In the following script, the output of the map algebra script itself is a raster of 0's and 1's based on whether the slope at each pixel is 0 or greater than 0. In order to save the slope computation itself, include the "save" function call.
+```
+s = slope([myElevation]);
+save(s, "myElevationSlope");
+result = con([myElevationSlope] > 0, 1, 0);
+```
 
 ## RasterizeVector and RasterizePoints Functions
 Converts the specified vector input into a raster output. The value assigned to output pixels is determined by the aggregation type specified as follows:

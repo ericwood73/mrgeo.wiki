@@ -22,6 +22,8 @@ The following steps make these dependencies available to Maven when building MrG
      mvn install:install-file  -Dfile=<PATH-TO_GDAL.JAR> -DgroupId=org.gdal -DartifactId=gdal -Dversion=<GDAL VERSION> -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```
 
+1. Install OpenCV version 2.4.9 or later, including the Java bindings.  This can be done either by using apt-get/yum or building from source and  installing.  If you are using version 2.4.9, you're done, otherwise, you'll need to load the jar to your local maven repo using a typical _mvn install:install-file_ command.
+
 
 1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.1.2, the team built to make discovering jars easier.  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
 

@@ -318,10 +318,14 @@ result = CostDistance(srcPoint, friction, 30000);
 ## Crop Functions
 Crops the size of the input raster either to tile bounds or to exact bounds. An exact crop will fill the tiles at the edges of the cropped area with nodata values for any pixels within those tiles that are outside the specified crop boundaries. A regular crop will not assign nodata values to the pixels outside of the crop boundaries. If the crop bounds are larger than the actual image bounds, the resulting image will be expanded with tiles containing nodata values. Note that the "fill" raster function is more suitable to use in cases where you're not actually cropping the input image on any side, but instead expanding the image.
 
+The caller can either pass the bounds values explicitly using minX, minY, maxX and maxY or pass another raster whose bounds are used for the crop area.
+
 ### Syntax
 ```
 crop(image, minX, minY, maxX, maxY)
+crop(image, cropToImage)
 cropexact(image, minX, minY, maxX, maxY)
+cropexact(image, cropToImage)
 ```
 ### Parameters
 * image
@@ -339,10 +343,16 @@ cropexact(image, minX, minY, maxX, maxY)
 * maxY
 
     The maximum latitude in degrees (top edge of the crop area)
+* cropToImage
+
+    A MrGeo image whose bounds should be used as the crop bounds. This argument can be used in place of minX, minY, maxX and maxY.
 
 ### Examples:
 ```
 crop([myimage], -93.3, 25.0, -91.0, 26.5)
+
+# Crop myimage to the bounds of myOtherImage
+crop([myimage], [myOtherImage])
 ```
 
 ## Fill Function
@@ -350,10 +360,13 @@ The fill function will replace nodata pixel values with the specified fill value
 
 When the fillbounds variant of the function is called, this operation will expand or shrink the output image accordingly.
 
+The caller can either pass the bounds values explicitly using minX, minY, maxX and maxY or pass another raster whose bounds are used for the crop area.
+
 ### Syntax
 ```
 fill(image, fillValue)
-fillbounds(image, fillValue, [minX, minY, maxX, maxY])
+fillbounds(image, fillValue, minX, minY, maxX, maxY)
+fillbounds(image, fillValue, cropToImage)
 ```
 ### Parameters
 * image
@@ -362,18 +375,21 @@ fillbounds(image, fillValue, [minX, minY, maxX, maxY])
 * fillValue
 
     The value with which to replace nodata pixel values and set all pixels in newly created tiles
-* minX (optional)
+* minX
 
     The minimum longitude in degrees (left edge of the bounds)
-* minY (optional)
+* minY
 
     The minimum latitude in degrees (bottom edge of the bounds)
-* maxX (optional)
+* maxX
 
     The maximum longitude in degrees (right edge of the bounds)
-* maxY (optional)
+* maxY
 
     The maximum latitude in degrees (top edge of the bounds)
+* cropToImage
+
+    A MrGeo image whose bounds should be used as the crop bounds. This argument can be used in place of minX, minY, maxX and maxY.
 
 ### Examples:
 ```
@@ -382,6 +398,10 @@ fill([myimage], 0.0)
 
 # Change the bounds for the new image, and replace nodata values with 0.0. Use FAST fill type
 fillbounds([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
+
+# Change the bounds for the new image to match the bounds of myOtherImage, and replace nodata
+# values with 0.0. Use FAST fill type
+fillbounds([myimage], 0.0, [myOtherImage])
 ```
 
 ## focalStat Function

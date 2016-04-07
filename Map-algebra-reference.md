@@ -5,7 +5,23 @@ __Quick Links__
 * [Raster Comparison Operations](#raster-comparison-operations)
 * [Logical Raster Operations](#logical-raster-operations)
 * [Raster Functions](#raster-functions)
+  * [con](#con-function)
+  * [convert](#convert-function)
+  * [CostDistance](#costdistance-function)
+  * [crop](#crop-functions)
+  * [fill](#fill-function)
+  * [focalStat](#focalstat-function)
+  * [kernel](#kernel-function)
+  * [mosaic](#mosaic-function)
+  * [quantiles](#quantiles-function)
+  * [RasterizePoints](#rasterizevector-and-rasterizepoints-functions)
+  * [RasterizeVector](#rasterizevector-and-rasterizepoints-functions)
+  * [save](#save-function)
+  * [slope](#slope-function)
+  * [aspect](#aspect-function)
+  * [statistics](#statistics-function)
 * [Other Functions](#other-functions)
+  * [LeastCostPath](#leastcostpath-function)
 
 # Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.
@@ -355,10 +371,10 @@ crop([myimage], -93.3, 25.0, -91.0, 26.5)
 crop([myimage], [myOtherImage])
 ```
 
-## Fill Function
-The fill function will replace nodata pixel values with the specified fill value and generate new tiles containing the fill value for any tiles that were missing from the input image.
+## Fill Functions
+There are two fill functions that will replace nodata pixel values with the specified fill value and generate new tiles containing the fill value for any tiles that were missing from the input image.
 
-When the fillbounds variant of the function is called, this operation will expand or shrink the output image accordingly.
+When "fill" is called, the output image retains the same bounds as the input image. When "fillbounds" is called, it expands or shrinks the output image accordingly.
 
 The caller can either pass the bounds values explicitly using minX, minY, maxX and maxY or pass another raster whose bounds are used for the crop area.
 

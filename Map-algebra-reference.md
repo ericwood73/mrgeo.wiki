@@ -425,6 +425,43 @@ The focalStat function performs focal statistical computations on each pixel of 
 
 If any source image pixels are nodata, the output value for that pixel will be set to nodata.
 
+When the neighborhood is an odd number of pixels, the pixel being processed will be directly centered inside the neighborhood as depicted below:
+
+<table>
+<tr>
+<td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/>
+</tr>
+<tr>
+<td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/>
+</tr>
+<tr>
+<td/><td/><td>x</td><td/><td/>
+</tr>
+<tr>
+<td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/>
+</tr>
+<tr>
+<td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/><td width="20%" height=35/>
+</tr>
+</table>
+ 
+When the neighborhood is an even number of pixels, the pixel being processed will be slightly above and left of the center of the neighborhood as depicted below:
+
+<table>
+<tr>
+<td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/>
+</tr>
+<tr>
+<td/><td>x</td><td/><td/>
+</tr>
+<tr>
+<td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/>
+</tr>
+<tr>
+<td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/><td width="25%" height=35/>
+</tr>
+</table>
+ 
 ### Syntax
 ```
 focalStat(stat, image, neighborhoodSize, ignoreNoData)

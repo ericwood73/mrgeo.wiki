@@ -384,6 +384,47 @@ fill([myimage], 0.0)
 fillbounds([myimage], 0.0, -91.0, 23.0, -88.0, 26.0)
 ```
 
+## focalStat Function
+The focalStat function performs focal statistical computations on each pixel of an input raster. The caller specifies the statistic to compute, the input raster, the size of the neighborhood, and how to treat nodata values. The end result is that for each pixel in the input raster, it computes the statistic from the pixel values of the specified square neighborhood of pixels around the source pixel and stores the resulting value for that pixel in the output.
+
+If any source image pixels are nodata, the output value for that pixel will be set to nodata.
+
+### Syntax
+```
+focalStat(stat, image, neighborhoodSize, ignoreNoData)
+```
+### Parameters
+* stat
+
+    the statistic to compute against the neighborhood pixel values (including the pixel being processed). Must be one of:
+  * "min"
+  * "max"
+  * "range"
+  * "count"
+  * "sum"
+  * "mean"
+  * "median"
+  * "stddev"
+
+* image
+
+    MrGeo input image to process
+* neighborhoodSize
+
+    The size of the square neighborhood of pixels to use which can be specified in pixels (e.g. "10p") or meters (e.g. "300m")
+* ignoreNoData
+
+    When "true", the statistical computation will only include neighborhood pixels that are not nodata. The nodata pixel values are ignored. When "false", if any of the pixels in the neighborhood are nodata, then the output pixel value is set to nodata.
+
+### Examples:
+```
+# Compute the mean value of the neighborhood around each pixel where the neighborhood is 15 pixels wide and tall
+focalStat("mean", [myimage], "15p", "true")
+
+# Compute the median value of the neighborhood around each pixel where the neighborhood is 300 meters wide and tall
+focalStat("mean", [myimage], "300m", "true")
+```
+
 ## Kernel Function
 Performs a spatial kernel by doing a weighted average over each pixel. The weighted average is determined by the kernel method used. The following rules also apply:
 * Any input null value is ignored and not included in weighting.

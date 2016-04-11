@@ -1,12 +1,22 @@
 # Running Map Algebra in Python
 
-MrGeo includes python bindings that make it simple to execute MrGeo map algebra functionality within a python script. This is still in development mode and as such, is not yet hosted in pypi but that will coming soon.
+MrGeo includes python bindings that make it simple to execute MrGeo map algebra functionality within a python script.
 
 ## Install pymrgeo
 
+Coming soon...
+
 ## Configuration
 
+### Running against MrGeo installed on the same machine
+
 Make sure that pyspark is accessible by python. The easiest way to do that is to set the PYTHONPATH environment variable to include "$SPARK_HOME/python:$SPARK_HOME/python/lib" so that python can find pyspark.
+
+Also make sure that MrGeo is installed and configured properly.
+
+### Running against a remote MrGeo instance
+
+Coming soon...
 
 ## MrGeo Python Syntax
 

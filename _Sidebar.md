@@ -8,6 +8,7 @@
     * [[Command-line interface|Command-line-interface]]
     * [[Ingesting imagery|Ingesting-imagery]]
     * [[Running map algebra|Running-map-algebra]]
+    * [[Running map algebra in Python|Running-map-algebra-in-python]]
     * [[Web Services REST API|Web-Services-REST-API]]
 - Concepts
   * [[MrsPyramid|MrsPyramid-Format]]

@@ -1,10 +1,10 @@
 # Running Map Algebra in Python
 
-MrGeo includes python bindings that make it simple to execute MrGeo map algebra functionality within a python script.
+MrGeo includes python bindings that make it simple to execute map algebra functionality within a python script. The python bindings provide functions corresponding to all of the functionality described in the [map algebra reference](Map-algebra-reference) with the same parameters.
 
 ## Install pymrgeo
 
-Coming soon...
+We are working on a pip installer. Coming soon...
 
 ## Configuration
 
@@ -42,7 +42,7 @@ result.save("aster-slope-30m")
 mrgeo.stop()
 </pre>
 
-The MrGeo functions available in python are the same as those in the [map algebra reference](Map-algebra-reference). The syntax is different in that within python, you invoke a raster-based operation in an object-oriented way using a raster variable. That raster variable can be created either by assigning it to "load_image" call as shown in the above sample script, or by assigning it to a raster operation, which is also demonstrated in the above script with the "slope" call.
+The map algebra syntax in python is object-oriented as shown in the above sample. An image is initially loaded by calling the MrGeo.load_image function which returns a MrGeo raster object. That object can then be used to invoke any of the raster map algebra functions (like "slope" in the above example). The raster functions also return raster objects which can be used to call other raster functions.
 
 Also of note in using python is that the arithmetic operations (+, -, /, *, and ^ for power) can all be invoked as infix operations on a raster variable - for example:
 

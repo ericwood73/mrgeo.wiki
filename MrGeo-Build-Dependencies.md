@@ -25,21 +25,13 @@ The following steps make these dependencies available to Maven when building MrG
 1. Install OpenCV version 2.4.9 or later, including the Java bindings.  This can be done either by using apt-get/yum or building from source and  installing.  If you are using version 2.4.9, you're done, otherwise, you'll need to load the jar to your local maven repo using a typical _mvn install:install-file_ command.
 
 
-1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.1.2, the team built to make discovering jars easier.  Unpack the tar file and manually install it to your local repo as follows (making sure you are not in the MrGeo source directory):
+1. There is also a custom Maven plugin, pomtools-maven-plugin, v. 0.2.1, the team built to make discovering jars easier.   
 
     **Due to breaking API changes between maven 3.0.x and 3.1.x, there are two versions of this plugin.**
 
-    If you are using Maven version 3.1.x and above, download the plugin from [our git wiki](pomtools-maven-plugin/pomtools-maven-plugin-0.1.2.tar.gz)
+    If you are using Maven version 3.1.x and above, you don't need to do anything, the plugin will be automatically downloaded during the build.
 
-    ```
-    mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.2 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
-    ```
-
-    If you are using Maven 3 prior to 3.1.x, download the [older version](pomtools-maven-plugin/pomtools-maven-plugin-0.1.1.tar.gz)
-    ```
-     mvn install:install-file  -Dfile=<PATH-to-pomtools-maven-plugin.jar> -DpomFile=<PATH-to-pom.xml> -DgroupId=org.mrgeo.plugins -DartifactId=pomtools-maven-plugin -Dversion=0.1.1 -Dpackaging=maven-plugin -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
-    ```
-    You will also need to add ```-Dpomtools-maven.version=0.1.1``` to your build command
+    If you are using Maven 3 _**prior**_ to 3.1.x, you will need to add ```-Dpomtools-maven.version=0.2.0``` to your build command
 
 ### Cloudera 5.3.x Versions
 

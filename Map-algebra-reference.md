@@ -22,6 +22,7 @@ __Quick Links__
   * [statistics](#statistics-function)
 * [Other Functions](#other-functions)
   * [LeastCostPath](#leastcostpath-function)
+* [Vector Data Support](#vector-data-support)
 
 # Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.
@@ -750,3 +751,35 @@ LeastCostPath([costZoomLevel], costRaster, destinationPoint)
 dest = InlineCsv("GEOMETRY","'POINT(66.2 34.7)'");
 lcp = LeastCostPath([/mrgeo/images/cost], dest);
 ```
+
+# Vector Data Support
+
+**UNDER CONSTRUCTION**
+
+While MrGeo is a raster processing system, for some of its map algebra functionality, it needs to be able to read vector data. Notable casts are cost distance, least cost path, rasterize vector and rasterize points. MrGeo also needs to support saving vector data since the least cost path function produces a linestring with some attributes.
+
+## Vector Input
+
+MrGeo supports reading several types of external sources of vector data outlined in the following sections. In map algebra, a vector input source must be enclosed in square brackets (e.g. [roadways.shp]).
+
+It also supports defining vector data directly in map algebra in cases where there is not much data involved - like specifying a point for cost distance or least cost path. This can be done with the InlineCsv map algebra function described below.
+
+### Delimited Text
+
+This includes either comma-separated or tab-separated vector data. To read from a comma-separated format, the referenced filename must have a ".csv" extension, and a tab-separated file must have a ".tsv" extension. A schema must also be provided, and that can be done either in the first line of the delimited file itself or with  a ".columns" file stored in the same location with the ".tsv" or ".csv" file.
+
+If the first line of the file contains the schema, it should specify a name for each field. Most of the field names are not important to MrGeo as far as its own processing, however, it must know which fields to read the geometry from. There are two ways to specify the geometry, either with "x" and "y" fields, or with a "geometry" field. Specify a field named "x" for a longitude field and "y" for a latitude field. Or specify "geometry" for a field containing WKT.
+
+In the delimited file itself, fields are separated by the appropriate delimiter (comma or tab based on the extension of the file as noted above). String fields can be encapsulated in double quotes. Embedded double quotes inside of a field value are not supported. 
+
+#### Columns file
+
+The columns file is an XML file containing the schema for its corresponding delimited file. For example, you could store in HDFS (or S3) a file named my-input.tsv and there must be another file in the same directory named my-input.tsv.columns.
+
+### Shapefile
+
+### InlineCsv Map Algebra Function
+
+## Vector Output
+
+MrGeo currently only has the ability to write data to a delimited text file in HDFS or S3. See [here](#delimited-text) for more information on the actual format.

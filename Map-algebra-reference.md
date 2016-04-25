@@ -756,27 +756,92 @@ lcp = LeastCostPath([/mrgeo/images/cost], dest);
 
 **UNDER CONSTRUCTION**
 
-While MrGeo is a raster processing system, for some of its map algebra functionality, it needs to be able to read vector data. Notable casts are cost distance, least cost path, rasterize vector and rasterize points. MrGeo also needs to support saving vector data since the least cost path function produces a linestring with some attributes.
+While MrGeo is a raster processing system, for some of its map algebra functionality, it needs to be able to read vector data. Notable examples are cost distance, least cost path, rasterize vector and rasterize points. MrGeo also needs to support saving vector data since the least cost path function produces a linestring with some attributes.
 
 ## Vector Input
 
-MrGeo supports reading several types of external sources of vector data outlined in the following sections. In map algebra, a vector input source must be enclosed in square brackets (e.g. [roadways.shp]).
+MrGeo supports reading several types of vector data outlined in the following sections. In map algebra, a vector input source must be enclosed in square brackets (e.g. [roadways.shp]).
 
-It also supports defining vector data directly in map algebra in cases where there is not much data involved - like specifying a point for cost distance or least cost path. This can be done with the InlineCsv map algebra function described below.
+It also supports defining vector data directly in map algebra for cases where there is not much data involved - like specifying a point for cost distance or least cost path. This can be done with the InlineCsv map algebra function described below.
 
 ### Delimited Text
 
-This includes either comma-separated or tab-separated vector data. To read from a comma-separated format, the referenced filename must have a ".csv" extension, and a tab-separated file must have a ".tsv" extension. A schema must also be provided, and that can be done either in the first line of the delimited file itself or with  a ".columns" file stored in the same location with the ".tsv" or ".csv" file.
+MrGeo supports either comma-separated or tab-separated vector data. To read from a comma-separated format, the referenced filename must have a ".csv" extension, and a tab-separated file must have a ".tsv" extension. A schema must also be provided, and that can be done either in the first line of the delimited file itself or with  a ".columns" file stored in the same location with the ".tsv" or ".csv" file.
 
-If the first line of the file contains the schema, it should specify a name for each field. Most of the field names are not important to MrGeo as far as its own processing, however, it must know which fields to read the geometry from. There are two ways to specify the geometry, either with "x" and "y" fields, or with a "geometry" field. Specify a field named "x" for a longitude field and "y" for a latitude field. Or specify "geometry" for a field containing WKT.
+If the first line of the file contains the schema, it should specify a name for each field. Most of the field names are not important to MrGeo as far as its own processing. However, for the geometry, you must either name two fields "x" and "y" (for point data) when the values are longitude and latitude in degrees or you must name a single field "geometry" if the value is WKT.
 
-In the delimited file itself, fields are separated by the appropriate delimiter (comma or tab based on the extension of the file as noted above). String fields can be encapsulated in double quotes. Embedded double quotes inside of a field value are not supported. 
+In the delimited file itself, fields are separated by the appropriate delimiter (comma or tab based on the extension of the file as noted above). String fields can be encapsulated in double quotes. Embedded double quotes inside of a field value are not supported. Field values can contain delimiters within them as long as it is enclosed in double quotes.
 
 #### Columns file
 
-The columns file is an XML file containing the schema for its corresponding delimited file. For example, you could store in HDFS (or S3) a file named my-input.tsv and there must be another file in the same directory named my-input.tsv.columns.
+The columns file is an XML file containing the schema for its corresponding delimited file. For example, you could store in HDFS (or S3) a file named my-input.tsv and there must be another file in the same directory named my-input.tsv.columns. The following sample columns file is created when saving the results of least cost path, and it shows the two field types available and the straightforward syntax of the XML file:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8"?>
+<AllColumns firstLineHeader="false">
+  <Column name="GEOMETRY" type="Nominal"/>
+  <Column name="VALUE" type="Numeric"/>
+  <Column name="DISTANCE" type="Numeric"/>
+  <Column name="MINSPEED" type="Numeric"/>
+  <Column name="MAXSPEED" type="Numeric"/>
+  <Column name="AVGSPEED" type="Numeric"/>
+</AllColumns>
+</pre>
 
 ### Shapefile
+
+In order to read data from a shapefile, simply enclose the name of the .shp file in square brackets. Note that if you only specify the file name (e.g. [roadways.shp]), the HDFS data provider will look for that file in the vector base path specified in mrgeo.conf. You can also use the full path to the shapefile within HDFS (or S3).
+
+### Geowave
+
+Reading data from Geowave requires configuring MrGeo properly to connect to Geowave. Once that is accomplished, you can read from a Geowave data source by specifying the name of the Geowave source you wish to read. In addition, MrGeo allows you to perform filtering on your Geowave data if desired.
+
+#### Configuring GeoWave Access
+
+Modify mrgeo.conf to include the following settings:
+
+<pre>
+# Specify the zookeeper server(s) used by Geowave
+geowave.zookeeper.servers=myserver1:2181,myserver2:2181
+# The name of the Accumulo instance where Geowave stores the data
+geowave.instance=accumulo
+# The user name to connect with
+geowave.username=root
+# The password of the user - of course this file should be protected against unauthorized reading
+geowave.password=secret
+# The names of the Geowave namespaces from which to read
+geowave.namespaces=mynamespace1,mynamespace2
+</pre>
+
+#### Geowave Map Algebra Syntax
+
+Within map algebra, Geowave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the Geowave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified Geowave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons.
+
+##### Timestamp Filtering
+
+Timestamp filtering works when the Geowave resource is indexed with timestamp information and therefore performs the filtering very quickly. The syntax is as follows:
+
+<pre>
+[geowave:mynamespace1.events;startTime=2016-01-01T00:00:00;endTime=2016-02-01T00:00:00]
+</pre>
+
+##### Spatial Filtering
+
+Spatial filtering works when the Geowave resource is indexed spatially and therefore performs the filtering very quickly. The syntax is as follows:
+
+<pre>
+[geowave:mynamespace1.events;spatial="<WKT>"]
+</pre>
+
+Within the WKT specification of the geometry to filter by, when you surround the WKT with double quotes, you can embed double quotes in the WKT by escaping them with a backslash (\).
+
+##### CQL Filtering
+
+CQL filtering is meant to filter by attributes stored with the vector data. For fields that are indexed, using the other filters is significantly faster because Geowave can take advantage of the indexes. With CQL filtering, the indexes are not used. The CQL syntax itself follows the [Geoserver CQL syntax](http://docs.geoserver.org/latest/en/user/tutorials/cql/cql_tutorial.html). For example:
+
+<pre>
+[geowave:mynamespace1.counties;cql="STATE=\"CA\""]
+</pre>
 
 ### InlineCsv Map Algebra Function
 

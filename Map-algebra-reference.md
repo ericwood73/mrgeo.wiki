@@ -843,6 +843,13 @@ CQL filtering is meant to filter by attributes stored with the vector data. For 
 [geowave:mynamespace1.counties;cql="STATE=\"CA\""]
 </pre>
 
+##### Combined Filtering
+
+In order to combine multiple types of filtering, use a semi-colon to separate the filters as show below:
+
+<pre>
+[geowave:mynamespace1.events;spatial="POLYGON((-118.5 33.5, -118.5 34.5, -117.5 34.5, -117.5 33.5, -119.5 33.5))";cql="CRIME_TYPE = \"theft\""]
+</pre>
 ### InlineCsv Map Algebra Function
 
 ## Vector Output

@@ -850,7 +850,32 @@ In order to combine multiple types of filtering, use a semi-colon to separate th
 <pre>
 [geowave:mynamespace1.events;spatial="POLYGON((-118.5 33.5, -118.5 34.5, -117.5 34.5, -117.5 33.5, -119.5 33.5))";cql="CRIME_TYPE = \"theft\""]
 </pre>
+
 ### InlineCsv Map Algebra Function
+
+This function is a convenience for the case where there is a small set of features to use as vector input so that the features can be included directly in map algebra instead of having to load them from an external data source.
+
+Each feature can include geometry as well as additional attributes, and multiple features are supported. The entire set of features is specified as a string in map algebra. Within that string, the schema for the data must be specified followed by records/features are delimited by a semi-colon (;). Fields within a record are delimited by a comma.
+
+#### Syntax
+```
+InlineCsv(columnNames, values)
+```
+#### Parameters
+
+* columnNames - a delimited string containing the definition for each column
+
+  Column names are delimited by a comma. The feature geometry can be read either as latitude and longitude coordinates for points or as WKT geometry. If latitudes and longitudes are used, those fields must be given the names "x" and "y". If a WKT geometry field is used, you must name that field "geometry".
+
+* values - a delimited string containing one or more records with values for each column
+
+  Multiple features can be specified, separated by semi-colons. Within each record, column values must be separated by commas. Field values can be encapsulated in single quotes if needed. Use of single quotes is required if field values can contain embedded semi-colons or commas. It does not support embedded single quotes. For the "geometry" column, the values must be in WKT format.
+
+#### Examples:
+```
+InlineCsv("x,y,crime_type", "-118.1934, 34.243, theft;-117.845, 33.649, breaking and entering");
+InlineCsv("geometry,crime_type", "'POINT(-118.1934 34.243)', theft;'POINT(-117.845 33.649)', breaking and entering");
+```
 
 ## Vector Output
 

@@ -776,7 +776,7 @@ In the delimited file itself, fields are separated by the appropriate delimiter 
 
 The columns file is an XML file containing the schema for its corresponding delimited file. For example, you could store in HDFS (or S3) a file named my-input.tsv and there must be another file in the same directory named my-input.tsv.columns. The following sample columns file is created when saving the results of least cost path, and it shows the two field types available and the straightforward syntax of the XML file:
 
-<pre>
+```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <AllColumns firstLineHeader="false">
   <Column name="GEOMETRY" type="Nominal"/>
@@ -786,7 +786,7 @@ The columns file is an XML file containing the schema for its corresponding deli
   <Column name="MAXSPEED" type="Numeric"/>
   <Column name="AVGSPEED" type="Numeric"/>
 </AllColumns>
-</pre>
+```
 
 ### Shapefile
 
@@ -815,7 +815,7 @@ geowave.namespaces=mynamespace1,mynamespace2
 
 #### Geowave Map Algebra Syntax
 
-Within map algebra, Geowave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the Geowave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified Geowave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons.
+Within map algebra, Geowave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the Geowave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified Geowave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons).
 
 ##### Timestamp Filtering
 
@@ -830,7 +830,7 @@ Timestamp filtering works when the Geowave resource is indexed with timestamp in
 Spatial filtering works when the Geowave resource is indexed spatially and therefore performs the filtering very quickly. The syntax is as follows:
 
 <pre>
-[geowave:mynamespace1.events;spatial="<WKT>"]
+[geowave:mynamespace1.events;spatial="POLYGON((-120 30, -120 40, -115 40, -115 30, -120 30))"]
 </pre>
 
 Within the WKT specification of the geometry to filter by, when you surround the WKT with double quotes, you can embed double quotes in the WKT by escaping them with a backslash (\).

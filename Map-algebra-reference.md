@@ -23,6 +23,12 @@ __Quick Links__
 * [Other Functions](#other-functions)
   * [LeastCostPath](#leastcostpath-function)
 * [Vector Data Support](#vector-data-support)
+  * [Vector Input](#vector-input)
+    * [Delimited Text](#delimited-text)
+    * [Shapefile](#shapefile)
+    * [Geowave](#geowave)
+    * [InlineCsv Map Algebra Function](#inlinecsv-map-algebra-function)
+  * [Vector Output](#vector-output)
 
 # Raster Math Operations
 Standard math operations in MrGeo allow users to form algebraic expressions on input images such as adding images together, subtracting one image from another, performing trigonometric functions on an image, etc... If an input value is nodata, then the output value will also be set to nodata.
@@ -753,8 +759,6 @@ lcp = LeastCostPath([/mrgeo/images/cost], dest);
 ```
 
 # Vector Data Support
-
-**UNDER CONSTRUCTION**
 
 While MrGeo is a raster processing system, for some of its map algebra functionality, it needs to be able to read vector data. Notable examples are cost distance, least cost path, rasterize vector and rasterize points. MrGeo also needs to support saving vector data since the least cost path function produces a linestring with some attributes.
 

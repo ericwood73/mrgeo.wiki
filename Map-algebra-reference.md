@@ -9,7 +9,7 @@ __Quick Links__
   * [convert](#convert-function)
   * [CostDistance](#costdistance-function)
   * [crop](#crop-functions)
-  * [fill](#fill-function)
+  * [fill](#fill-functions)
   * [focalStat](#focalstat-function)
   * [kernel](#kernel-function)
   * [mosaic](#mosaic-function)

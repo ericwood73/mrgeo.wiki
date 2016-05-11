@@ -2,6 +2,7 @@
 - Getting Started
   * [[Dependencies|MrGeo-Build-Dependencies]]
   * [[Building MrGeo|MrGeo-Build-Instructions]]
+  * [[MrGeo Build Status|MrGeo-Build-Status]]
   * Setting up a webserver
 - How to Use
     * [[Installation|Installation]]

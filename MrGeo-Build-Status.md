@@ -1,5 +1,3 @@
-#**_MrGeo Build Status_**
-
 Real-Time Jenkins build status of MrGeo projects:
 
 * Amazon EMR 4.5.0: [![Build Status](http://jenkins.dgis-dev.com:8080/job/mrgeo-opensource-aws/badge/icon)](http://jenkins.dgis-dev.com:8080/job/mrgeo-opensource-aws/)

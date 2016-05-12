@@ -5,6 +5,8 @@ __Quick Links__
 * [Raster Comparison Operations](#raster-comparison-operations)
 * [Logical Raster Operations](#logical-raster-operations)
 * [Raster Functions](#raster-functions)
+  * [bandcombine](#bandcombine-function)
+  * [bandextract](#bandextract-function)
   * [con](#con-function)
   * [convert](#convert-function)
   * [CostDistance](#costdistance-function)
@@ -199,7 +201,54 @@ It is also important to note that if either input contains a nodata value, the r
 # Raster Functions
 This section describes map algebra functions that produce raster output. The inputs vary by function, so they are described separately for each function.
 
-## Con Function
+## bandcombine Function
+Takes two or more arguments and produces a multi-band output image where the bands are numbered according to the order they are listed in the arguments. The output image will have one band for each input image.
+
+### Syntax
+```
+bandcombine(image1, image2, [image3, ...])
+```
+
+### Parameters
+* image1
+
+    Becomes band 1 of the output image
+* image1
+
+    Becomes band 2 of the output image
+* image3
+
+    Becomes band 3 of the output image
+
+### Examples:
+```
+# With landsat bands for a scene ingested, the following will produce a 3-band true color image
+bandcombine([landsat8-image-b4], [landsat8-image-b3, [landsat8-image-b2])
+```
+
+## bandextract Function
+Extracts a single band from a multi-band image.
+
+### Syntax
+```
+bandextract(image, bandNum)
+```
+
+### Parameters
+* image
+
+    The multi-band image from which to extract a band
+* bandNum
+
+    The number of the band to extract where the first band is 1
+
+### Examples:
+```
+# Extract the green band from an RGB image
+bandextract([my-rgb-image], 2)
+```
+
+## con Function
 Sets the output value of each pixel based on a condition and assignment expressions passed to the function. This is roughly equivalent an if/then/else type of assignment. It can also be called as an if/then/else if/then/else expression with any number of "else if" expressions. The output type will be the most specific data type of all of the input images used in the expressions passed to this operation.
 
 ### Syntax

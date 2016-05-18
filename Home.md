@@ -1,7 +1,5 @@
 #**_MrGeo_** 
 
-[![Build Status](https://bs-15-elb-1354666780.us-east-1.elb.amazonaws.com/buildStatus/icon?job=hello-world)](https://bs-15-elb-1354666780.us-east-1.elb.amazonaws.com/job/hello-world/)
-
 MrGeo (pronounced "Mister Geo") is an open source geospatial toolkit designed to provide raster-based geospatial processing capabilities performed at scale. MrGeo enables global geospatial big data image processing and analytics.
 
 MrGeo is built upon the Apache Spark distributed processing frarmework to leverage the storage and processing of 100’s of commodity computers.  Functionally,  MrGeo stores large raster datasets as a collection of individual tiles stored in Hadoop to enable large-scale data and analytic services.  The co-location of data and analytics offers the advantage of minimizing the movement of data in favor of bringing the computation to the data; a more favorable compute method for Geospatial Big Data. This framework has enabled the servicing of terabyte scale raster databases and  performed terrain analytics on databases exceeding 100’s of gigabytes in size.

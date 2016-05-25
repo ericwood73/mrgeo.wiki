@@ -11,6 +11,7 @@ __Quick Links__
   * [convert](#convert-function)
   * [CostDistance](#costdistance-function)
   * [crop](#crop-functions)
+  * [export](#export-functions)
   * [fill](#fill-functions)
   * [focalStat](#focalstat-function)
   * [kernel](#kernel-function)
@@ -425,6 +426,45 @@ crop([myimage], -93.3, 25.0, -91.0, 26.5)
 
 # Crop myimage to the bounds of myOtherImage
 crop([myimage], [myOtherImage])
+```
+
+## Export Function
+Exports a MrGeo image to a local image file or files depending on command-line options selected. There are options for exporting the image as a single output file, one output file per MrGeo tile, or one output file for a group of MrGeo tiles. See the set of arguments below for the many available options.
+
+If you wish to provide a value for one of the optional arguments, you must also provider a value for all of the preceding optional arguments as well.
+
+### Syntax
+```
+export(image, output, [singleFile], [zoom], [numTiles], [mosaicSize], [format], [randomTile], [tmsNaming], [colorScale], [tileIds], [bounds], [allLevels])
+```
+### Parameters
+* image
+
+    MrGeo image to be exported
+* output
+
+    The path to the output file/directory (depending on other options)
+* singleFile (optional)
+
+    true if you want to export to a single file, false otherwise. When exporting to a single file, care must be taken to ensure the image you are requesting is not too large to fit into memory. This value is false by default.
+
+* zoom
+
+    The zoom level of the MrGeo image to be exported. This will only work if you have built a pyramid for the MrGeo image. The default is -1, meaning the max zoom for the image.
+* numTiles
+
+    Set a a limit on the number of tiles to export. The default is -1, meaning no limit.
+* mosaicSize
+
+    When specified, it exports multiple files, each of which contains N x N tiles where N is the value specified for this argument. This is useful for a large image that cannot be exported at the zoom level you desire without running out of memory and when you wish to have fewer output files that are larger. The default value is -1, meaning no mosaicing is done.
+* format
+
+    Must be "tif", "png" or "jpg". The default value is "tif".
+
+
+### Examples:
+```
+export([myimage])
 ```
 
 ## Fill Functions

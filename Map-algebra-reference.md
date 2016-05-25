@@ -11,7 +11,7 @@ __Quick Links__
   * [convert](#convert-function)
   * [CostDistance](#costdistance-function)
   * [crop](#crop-functions)
-  * [export](#export-functions)
+  * [export](#export-function)
   * [fill](#fill-functions)
   * [focalStat](#focalstat-function)
   * [kernel](#kernel-function)

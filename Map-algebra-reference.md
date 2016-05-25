@@ -443,7 +443,7 @@ export(image, output, [singleFile], [zoom], [numTiles], [mosaicSize], [format], 
     MrGeo image to be exported
 * output
 
-    The path to the output file/directory (depending on other options)
+    The output template used for naming the output file(s). The template can include the placeholders "$X" and "$Y" which are replaced by the x/y tile coordinates, "$Z" which is replaced by the zoom level, "$LAT" and "$LON" which are replaced by the integer lat/lon values of the min latitude and min longitude of the image bounds.
 * singleFile (optional)
 
     true if you want to export to a single file, false otherwise. When exporting to a single file, care must be taken to ensure the image you are requesting is not too large to fit into memory. This value is false by default.
@@ -460,7 +460,25 @@ export(image, output, [singleFile], [zoom], [numTiles], [mosaicSize], [format], 
 * format
 
     Must be "tif", "png" or "jpg". The default value is "tif".
+* randomTile
 
+    When "true", it exports random tile(s) from the input MrGeo image. The numTiles argument must be >= 1 in order to export random tiles. The default value is "false".
+
+* tmsNaming
+
+    When "true" the MrGeo tiles are written out in a TMS sub-directory and tile-naming format "output/Z/X/.tif" where Z is the zoom level, X is the tile's x coordinate and Y is the tile's Y coordinate. The default value is "false".
+* colorScale
+
+    The name of the MrGeo color scale to use for the output image.
+* tileIds
+
+    A comma-separated list of TMS tile id's to be exported. This argument is not yet implemented, so it has no effect. The default value is "".
+* bounds
+
+    The bounds of the MrGeo image to export in the format "minLon, minLat, maxLon, maxLat". The default value is "", meaning the full bounds of the image.
+* allLevels
+
+    When "true", it exports an image for each zoom of the MrGeo image. Note that the output name should include a "$Z" component to distinguish the various zoom outputs.
 
 ### Examples:
 ```

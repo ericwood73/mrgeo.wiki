@@ -52,3 +52,13 @@ myNewImage = myImage + 1
 </pre>
 
 Also be sure to run the "save" method for any results you wish to save.
+
+## Examples
+
+In the [mrgeo-python sub-directory](https://github.com/ngageoint/mrgeo/tree/master/mrgeo-python/src/test/python) within the repo, there are several scripts that show how to make use of pymrgeo. tester.py shows a simple example of how to initialize MrGeo, load an image, run a slope operation, and cleanup MrGeo. For more complex examples, take a look at landsat.py and landsat-ndvi.py.
+
+landsat.py shows how to dynamically ingest the red, green and blue bands from a landat8 scene, convert each to reflectance units, and build and export an RGB output image.
+
+landsat-ndvi.py shows how to loop through multiple landsat8 scenes, and convert bands 4 (red) and 5 (NIR) to reflectance units and store the results to temp files using GDAL and numpy, then dynamically ingest all of those files together as a single MrGeo image, and finally compute the normalized difference vegetation index (NDVI) across that entire image using MrGeo map algebra.
+
+Landsat8 imagery is available in Amazon S3 as a public data set. More information [here](https://aws.amazon.com/public-data-sets/landsat/).

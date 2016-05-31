@@ -17,7 +17,7 @@ The following steps make these dependencies available to Maven when building MrG
     <repositories>
     ```
 
-1. Install GDAL version 1.9.2 or later on your system including the Java bindings. Locate the gdal.jar file after the installation is done and add it to your local maven repo:
+1. Install GDAL version 1.9.2 or later on your system including the Java bindings. If you are using GDAL earlier than 1.11.1, locate the gdal.jar file after the installation is done and add it to your local maven repo:
     ```
      mvn install:install-file  -Dfile=<PATH-TO_GDAL.JAR> -DgroupId=org.gdal -DartifactId=gdal -Dversion=<GDAL VERSION> -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>
     ```

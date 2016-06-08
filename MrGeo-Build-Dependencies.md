@@ -4,19 +4,6 @@ MrGeo uses Maven to download most dependencies from standard repositories.  Ther
 
 The following steps make these dependencies available to Maven when building MrGeo.
 
-1. Add the following repositories to your maven build environment.  They can be added to the system-wide settings.xml or your local settings:
-
-   * Cloudera - if using Cloudera Hadoop
-
-    ```
-    <repositories>
-      <repository>
-        <id>cloudera</id>
-        <url>https://repository.cloudera.com/artifactory/cloudera-repos/</url>
-      </repository>
-    <repositories>
-    ```
-
 1. Install GDAL version 1.9.2 or later on your system including the Java bindings. If you are using GDAL earlier than 1.11.1, locate the gdal.jar file after the installation is done and add it to your local maven repo:
     ```
      mvn install:install-file  -Dfile=<PATH-TO_GDAL.JAR> -DgroupId=org.gdal -DartifactId=gdal -Dversion=<GDAL VERSION> -Dpackaging=jar -DlocalRepositoryPath=<PATH-TO-SPECIFIC-LOCAL-REPO>

@@ -140,4 +140,3 @@ public SequenceFile.Reader build() throws IOException {
 ```
 By utilizing the Answer capability, we are able to keep and increment an index into the arrays of keys and values.  We are also able to write the data from the array elements to the arguments passed in to the call to next.
 
-### Spock

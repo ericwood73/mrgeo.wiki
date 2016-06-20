@@ -29,7 +29,7 @@ __Quick Links__
   * [Vector Input](#vector-input)
     * [Delimited Text](#delimited-text)
     * [Shapefile](#shapefile)
-    * [Geowave](#geowave)
+    * [GeoWave](#geowave)
     * [InlineCsv Map Algebra Function](#inlinecsv-map-algebra-function)
   * [Vector Output](#vector-output)
 
@@ -903,34 +903,34 @@ The columns file is an XML file containing the schema for its corresponding deli
 
 In order to read data from a shapefile, simply enclose the name of the .shp file in square brackets. Note that if you only specify the file name (e.g. [roadways.shp]), the HDFS data provider will look for that file in the vector base path specified in mrgeo.conf. You can also use the full path to the shapefile within HDFS (or S3).
 
-### Geowave
+### GeoWave
 
-Reading data from Geowave requires configuring MrGeo properly to connect to Geowave. Once that is accomplished, you can read from a Geowave data source by specifying the name of the Geowave source you wish to read. In addition, MrGeo allows you to perform filtering on your Geowave data if desired.
+Reading data from GeoWave requires configuring MrGeo properly to connect to GeoWave. Once that is accomplished, you can read from a GeoWave data source by specifying the name of the GeoWave source you wish to read. In addition, MrGeo allows you to perform filtering on your GeoWave data if desired.
 
 #### Configuring GeoWave Access
 
 Modify mrgeo.conf to include the following settings:
 
 <pre>
-# Specify the zookeeper server(s) used by Geowave
+# Specify the zookeeper server(s) used by GeoWave
 geowave.zookeeper.servers=myserver1:2181,myserver2:2181
-# The name of the Accumulo instance where Geowave stores the data
+# The name of the Accumulo instance where GeoWave stores the data
 geowave.instance=accumulo
 # The user name to connect with
 geowave.username=root
 # The password of the user - of course this file should be protected against unauthorized reading
 geowave.password=secret
-# The names of the Geowave namespaces from which to read
+# The names of the GeoWave namespaces from which to read
 geowave.namespaces=mynamespace1,mynamespace2
 </pre>
 
-#### Geowave Map Algebra Syntax
+#### GeoWave Map Algebra Syntax
 
-Within map algebra, Geowave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the Geowave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified Geowave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons).
+Within map algebra, GeoWave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the GeoWave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified GeoWave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons).
 
 ##### Timestamp Filtering
 
-Timestamp filtering works when the Geowave resource is indexed with timestamp information and therefore performs the filtering very quickly. The syntax is as follows:
+Timestamp filtering works when the GeoWave resource is indexed with timestamp information and therefore performs the filtering very quickly. The syntax is as follows:
 
 <pre>
 [geowave:mynamespace1.events;startTime=2016-01-01T00:00:00;endTime=2016-02-01T00:00:00]
@@ -938,7 +938,7 @@ Timestamp filtering works when the Geowave resource is indexed with timestamp in
 
 ##### Spatial Filtering
 
-Spatial filtering works when the Geowave resource is indexed spatially and therefore performs the filtering very quickly. The syntax is as follows:
+Spatial filtering works when the GeoWave resource is indexed spatially and therefore performs the filtering very quickly. The syntax is as follows:
 
 <pre>
 [geowave:mynamespace1.events;spatial="POLYGON((-120 30, -120 40, -115 40, -115 30, -120 30))"]
@@ -948,7 +948,7 @@ Within the WKT specification of the geometry to filter by, when you surround the
 
 ##### CQL Filtering
 
-CQL filtering is meant to filter by attributes stored with the vector data. For fields that are indexed, using the other filters is significantly faster because Geowave can take advantage of the indexes. With CQL filtering, the indexes are not used. The CQL syntax itself follows the [Geoserver CQL syntax](http://docs.geoserver.org/latest/en/user/tutorials/cql/cql_tutorial.html). For example:
+CQL filtering is meant to filter by attributes stored with the vector data. For fields that are indexed, using the other filters is significantly faster because GeoWave can take advantage of the indexes. With CQL filtering, the indexes are not used. The CQL syntax itself follows the [Geoserver CQL syntax](http://docs.geoserver.org/latest/en/user/tutorials/cql/cql_tutorial.html). For example:
 
 <pre>
 [geowave:mynamespace1.counties;cql="STATE=\"CA\""]

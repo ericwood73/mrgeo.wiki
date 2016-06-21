@@ -912,28 +912,54 @@ Reading data from GeoWave requires configuring MrGeo properly to connect to GeoW
 Modify mrgeo.conf to include the following settings:
 
 <pre>
-# Specify the zookeeper server(s) used by GeoWave
-geowave.zookeeper.servers=myserver1:2181,myserver2:2181
-# The name of the Accumulo instance where GeoWave stores the data
-geowave.instance=accumulo
-# The user name to connect with
-geowave.username=root
-# The password of the user - of course this file should be protected against unauthorized reading
-geowave.password=secret
-# The names of the GeoWave namespaces from which to read
-geowave.namespaces=mynamespace1,mynamespace2
+# Since GeoWave does not support writing vector data, set the preferred provider
+# to hdfs which does support writing.
+preferred.vector.provider=hdfs
+
+# Specify the GeoWave store names that MrGeo can access
+geowave.storenames=mystore
+
+# Include index settings from GeoWave config file. These settings
+# are stored by GeoWave in ~/.geowave/0.9.1-config.properties. They
+# are written there after running the GeoWave "addindex" command.
+# Multiple indexes can be specified.
+index.myindex.opts.allTiers=false
+index.myindex.opts.numPartitions=32
+index.myindex.opts.partitionStrategy=ROUND_ROBIN
+index.myindex.opts.pointOnly=false
+index.myindex.type=spatial
+
+# Include store settings from GeoWave config file. These settings
+# are stored by GeoWave in ~/.geowave/0.9.1-config.properties. They
+# are written there after running the GeoWave "addstore" command.
+# This will make all of the adapters in the specified data stores
+# available to MrGeo. Multiple data stores can be specified.
+store.mystore.opts.createTable=true
+store.mystore.opts.enableBlockCache=true
+store.mystore.opts.gwNamespace=geowave_test
+store.mystore.opts.instance=accumulo
+store.mystore.opts.password=secret
+store.mystore.opts.persistAdapter=true
+store.mystore.opts.persistDataStatistics=true
+store.mystore.opts.persistIndex=true
+store.mystore.opts.useAltIndex=false
+store.mystore.opts.useLocalityGroups=true
+store.mystore.opts.user=root
+store.mystore.opts.zookeeper=localhost\:2181
+store.mystore.type=accumulo
+
 </pre>
 
 #### GeoWave Map Algebra Syntax
 
-Within map algebra, GeoWave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the GeoWave data provider for MrGeo - e.g. [geowave:mynamespace2.roadways]. In this case, it will read all of the features from the roadways resource with the mynamespace2 namespace of GeoWave. The syntax also allows for filtering of data from a specified GeoWave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons).
+Within map algebra, GeoWave data sources are enclosed in square brackets like all other data sources. To disambiguate them from other sources, it is suggested to use the "geowave" prefix recognized by the GeoWave data provider for MrGeo - e.g. [geowave:mystore.roadways]. In this case, it will read all of the features from the roadways resource with the mystore data store of GeoWave. The syntax also allows for filtering of data from a specified GeoWave resource. One or more of the following filtering mechanisms can be specified (separated by semi-colons).
 
 ##### Timestamp Filtering
 
 Timestamp filtering works when the GeoWave resource is indexed with timestamp information and therefore performs the filtering very quickly. The syntax is as follows:
 
 <pre>
-[geowave:mynamespace1.events;startTime=2016-01-01T00:00:00;endTime=2016-02-01T00:00:00]
+[mystore.events;startTime=2016-01-01T00:00:00;endTime=2016-02-01T00:00:00]
 </pre>
 
 ##### Spatial Filtering
@@ -941,7 +967,7 @@ Timestamp filtering works when the GeoWave resource is indexed with timestamp in
 Spatial filtering works when the GeoWave resource is indexed spatially and therefore performs the filtering very quickly. The syntax is as follows:
 
 <pre>
-[geowave:mynamespace1.events;spatial="POLYGON((-120 30, -120 40, -115 40, -115 30, -120 30))"]
+[geowave:mystore.events;spatial="POLYGON((-120 30, -120 40, -115 40, -115 30, -120 30))"]
 </pre>
 
 Within the WKT specification of the geometry to filter by, when you surround the WKT with double quotes, you can embed double quotes in the WKT by escaping them with a backslash (\).
@@ -951,7 +977,7 @@ Within the WKT specification of the geometry to filter by, when you surround the
 CQL filtering is meant to filter by attributes stored with the vector data. For fields that are indexed, using the other filters is significantly faster because GeoWave can take advantage of the indexes. With CQL filtering, the indexes are not used. The CQL syntax itself follows the [Geoserver CQL syntax](http://docs.geoserver.org/latest/en/user/tutorials/cql/cql_tutorial.html). For example:
 
 <pre>
-[geowave:mynamespace1.counties;cql="STATE=\"CA\""]
+[geowave:mystore.counties;cql="STATE=\"CA\""]
 </pre>
 
 ##### Combined Filtering
@@ -959,7 +985,7 @@ CQL filtering is meant to filter by attributes stored with the vector data. For 
 In order to combine multiple types of filtering, use a semi-colon to separate the filters as show below:
 
 <pre>
-[geowave:mynamespace1.events;spatial="POLYGON((-118.5 33.5, -118.5 34.5, -117.5 34.5, -117.5 33.5, -119.5 33.5))";cql="CRIME_TYPE = \"theft\""]
+[geowave:mystore.events;spatial="POLYGON((-118.5 33.5, -118.5 34.5, -117.5 34.5, -117.5 33.5, -119.5 33.5))";cql="CRIME_TYPE = \"theft\""]
 </pre>
 
 ### InlineCsv Map Algebra Function

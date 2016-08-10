@@ -192,3 +192,31 @@ it should "be able to use the bounds of another Raster as the bounds for croppin
   }
 ```
 Speaking of context, it is important to clean up the context after test using RasterMapOpTestSupport.stopSparkContext.  This is becasue an error will be thrown if creating a SparkContext while there is an active one inside the JVM.
+
+### Python MapOp Testing
+It is recommended to do full coverage testing for Mapops in Scala.  However, given that the python mapops are generated from the scala mapops, it is a good idea to verify the python interface, especially when making any changes to the mapops create methods.  It is only neccessary to test a single case for each interface to confirm that the mapop generated correctly, though the correct passing of all arguments including optional ones should be verified.  To minimize the number of variables in the testing, the PythonGateway can be run within the same VM, using a local Spark context.  It is also possible to make use of the functions in the RasterMapOpTestSupport trait, through the StandaloneRasterMapOpTestSupport class.  For convenience, the interface to this class has been wrapped in a rastermapOptestsupport Python class.  This class is used in much the same way as the Scala test support as the following example shows.
+```
+def test_crop_with_explicit_bounds(self):
+    cropresult = self._inputRaster.crop(w=-44.0, s=-44.0, e=44.0, n=44.0)
+    croppedRDD = self._rasterMapOpTestSupport.getRDD(cropresult)
+    count =  croppedRDD.count()
+    self.assertEqual(4, count)
+    self._rasterMapOpTestSupport.verifyRastersAreUnchanged(croppedRDD, [11, 12, 19, 20])
+```
+The key difference is that the SparkContext is managed externally when using the python test support classes.  This should be done in the setup method for the test:
+```
+ def setUp(self):       
+    mrgeo = MrGeo()
+    # Get the JVM.  This will create the gateway
+    self._jvm = mrgeo._get_jvm()
+    self._createSparkContext()
+    mrgeo.usedebug()
+    mrgeo.start(self._sparkContext)
+    self._mrgeo = mrgeo
+    rasterMapOpTestSupport = RasterMapOpTestSupport(self._mrgeo)
+    rasterMapOpTestSupport.useSparkContext(self._sparkContext)
+    self._rasterMapOpTestSupport = rasterMapOpTestSupport
+    self.createDefaultRaster()
+```
+The order of operations is important.  The SparkContext must be created before the gateway is started and the context should be passed to the mrgeo.start method to prevent MrGeo from foking a new process.  Mrgeo.start must be called before calling any methods on rastermapoptestsupport and the context must be set on rastermapoptestsupport before calling any other methods.      
+

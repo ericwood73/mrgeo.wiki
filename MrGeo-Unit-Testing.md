@@ -79,13 +79,14 @@ private SequenceFile.Reader makeReader(FileSystem fs, Path path, Configuration c
     return new SequenceFile.Reader(fs, path, config);
 }
 ```
-and then use Mockito's spy functionallity to mock the makeReader method only on the class under test
+and then use Mockito's spy functionality to mock the makeReader method only on the class under test
 ``` sh
 // Instance under test
 HdfsMrsPyramidRecordReader subject = new HdfsMrsPyramidRecordReader();
 HdfsMrsPyramidRecordReader spySubject = spy(subject);
 doReturn(mockReader).when(spySubject).makeReader(fs, path, config);
 ```
+When using a spy, it is important to note that the return value is eagerly evaluated.  That is to say that the actual return value will be determined at the time the statement is executed, as opposed to when it is called.  As a result, while a mock instance may be returned, that mock instance must be complete before the doReturn.  In practice this is often achieved simply by completing the creation of your mocks (including the mock behavior) prior to creating a spy which will return those mocks.
 
 Another option is to delegate creation to a Factory instance and then inject the factory instance via a package visible constructor used for testing.  We create a default factory instance in our original constructor.
 ```sh
@@ -100,7 +101,7 @@ public HdfsMrsPyramidRecordReader(ReaderFactory readerFactory) {
 this.reader = readerFactory.createReader(fs, path, config);
 ```
 
-Modifying code in this way to support teting might seem like a bad idea, but the prevailing thought is that design for testing is often good design for the code.  For example, injecting instances as opposed to creating them directly can be useful if we want to manage creation of those instances externally (i.e. pooling, singleton) or if we want to extend the class to add behavior or instrumentation. 
+Modifying code in this way to support testing might seem like a bad idea, but the prevailing thought is that design for testing is often good design for the code.  For example, injecting instances as opposed to creating them directly can be useful if we want to manage creation of those instances externally (i.e. pooling, singleton) or if we want to extend the class to add behavior or instrumentation. 
 
 The next challenge arises from the API for the SequenceFile.Reader class.  This class has a next(key, value) method that writes the next key and value found in the file to the key and value.  Providing side effects such as this is not possible by simply specifying the return value.  Fortunately Mockito allows us to implement complex behavior on method invocation through it's Answer class.  Mockito allows the developer to provide a custom implementation of the Answer class that is created when the mock behavior is defined.  The same instance of this class will then be used for all subsequent invocations on that mock instance.  In our mock implementation, we would like to be able to specify an array of keys and values as shown in our Builder example above and have the reader iterate over them with each call to next.  The following code snippet shows how this might be accomplished.
 ```sh
@@ -140,3 +141,41 @@ public SequenceFile.Reader build() throws IOException {
 ```
 By utilizing the Answer capability, we are able to keep and increment an index into the arrays of keys and values.  We are also able to write the data from the array elements to the arguments passed in to the call to next.
 
+When we think of testing a unit, we often think of exercising the functions of the unit by passing in known test values and verifying the result is as expected.  However, there are times where we need to verify the behavior of the unit by observing it's interactions with external units.  We have already shown how to mock external units to achieve reliable behavior, but confirming the data passed to external units is consistent with our expectations based on our input and mock behavior can be another tool in verifying the proper behavior of the unit under test.  This is especially true when verifying functions that do not return a value.  Mockito provides a method verify() that can be used on a mock or a spy to confirm that the method was called or not called with specific parameters.  As an example, consider the following method:
+```sh
+public void write(WritableComparable<?> key, Writable value)
+        throws IOException
+    {
+      // there may ba a case or two where an extended TileIdWritable is written as the key
+      // (buildpyramid does it).  So we strip out any of that information when we write the
+      // actual key.
+      if (key instanceof TileIdWritable)
+      {
+        tileid.set(((TileIdWritable)key).get());
+        out.append(tileid, value);
+      }
+      else
+      {
+        out.append(key, value);
+      }
+    }
+```
+In this case, we identify two branches that should be verified.  The first is where key is an instance of TileIdWritable, and the second where it is not.  Let's look at the second branch first. We simply need to verify that the output writer's append() function is called with the same key and value passed in to the method.  The following code accomplishes this.
+```sh
+WritableComparable testKey =  mock(WritableComparable.class);
+Writable testValue = mock(Writable.class);
+writer.write(testKey, testValue);
+verify(mockWriter, atLeastOnce()).append(testKey, testValue);
+```
+In this case, the writer object is an instance of the class under test.  This mocks a WriteableComparable key and Writable value to easily create concrete instances of these interfaces that we can use to verify that the same instance is passed to the output writer.  The first branch is a little more complicated.  What we really want to do is verify that the tileId value is copied to a new TileIdWritable instance.  The best way to do this is through a verify with argument capture.
+```sh
+TileIdWritable tileId = new TileIdWritable(1L);
+RasterWritable raster = new RasterWritable();
+ArgumentCaptor keyParamCaptor = ArgumentCaptor.forClass(TileIdWritable.class);
+ArgumentCaptor valueParamCaptor = ArgumentCaptor.forClass(RasterWritable.class);
+writer.write(tileId, raster);
+verify(mockWriter, atLeastOnce()).append((TileIdWritable) keyParamCaptor.capture(),
+                                         (RasterWritable)valueParamCaptor.capture());
+Assert.assertEquals(tileId.get(), ((TileIdWritable)keyParamCaptor.getValue()).get());
+```
+Using argument capture, we can capture the actual arguments in the invocation and then test the values of those arguments for any condition needed to verify the behavior of the unit under test, including it's interactions with external units.
